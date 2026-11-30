@@ -1639,7 +1639,7 @@ Chapter() {
             QuickUI($s, $shd, ["RarityU", "ItemLevel?", "Corrupted?", "Stats_Rarity?"], $title, ["rarityItems", "OS"]);
         }
 
-        Conditional("?CQuickEndgameCustomRule1", ["c4.rare.trinkets.all"]) { Show; BaseType == "Kinetic Wand"; SetBorderColor 200 0 0; SetBackgroundColor 60 0 0; SetFontSize 40; ItemLevel >= 68; Rarity Normal; Corrupted False; Mirrored False; }
+        Conditional("?CQuickEndgameCustomRule1", ["c3.gear.itemtiered.all"]) { Show; BaseType == "Kinetic Wand"; SetBorderColor 200 0 0; SetBackgroundColor 60 0 0; SetFontSize 40; ItemLevel >= 68; Rarity Normal; Corrupted False; Mirrored False; }
         ElementAdder_Tier("?CQuickEndgameCustomRule1", "CondShowBaseQuick");
     }
 
