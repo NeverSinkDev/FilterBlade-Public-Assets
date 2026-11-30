@@ -525,49 +525,6 @@ Chapter(){
             ElementAdder_Tier("?VisceraNewTier", "VisceraFunc");
         }
 
-        Section("Unidentified Item Tiers", "OrbofIntention")
-        {
-            Description("Unidentified magic and rare items can drop with an item tier (2-5). Higher tiers roll high mods more frequently (unlike the item mods, higher number means better)");
-
-            Function UnidTierRule($s, $title) { QuickUI($s, "SH", ["Rarity", "UnidentifiedItemTier", "ItemLevel?", "DropLevel?", "Corrupted?"], $title); }
-
-            // one rule per tag (no merging via a shared name); the matrix groups them per rank in sub-arrays, referenced by title
-            Section("Rank A")
-            {
-                UnidTierRule([0.0, "Unid Tier: Rank A, tier 5", "gear->tiered;t5r1"], "Rank A - item tier 5");
-                UnidTierRule([0.0, "Unid Tier: Rank A, tier 4", "gear->tiered;t4r1"], "Rank A - item tier 4");
-                UnidTierRule([0.0, "Unid Tier: Rank A, tier 3", "gear->tiered;t3r1"], "Rank A - item tier 3");
-                UnidTierRule([0.0, "Unid Tier: Rank A, tier 2", "gear->tiered;t2r1"], "Rank A - item tier 2");
-            }
-            Section("Rank B")
-            {
-               UnidTierRule([0.0, "Unid Tier: Rank B, tier 5", "gear->tiered;t5r2"], "Rank B - item tier 5");
-               UnidTierRule([0.0, "Unid Tier: Rank B, tier 4", "gear->tiered;t4r2"], "Rank B - item tier 4");
-               UnidTierRule([0.0, "Unid Tier: Rank B, tier 3", "gear->tiered;t3r2"], "Rank B - item tier 3");
-               UnidTierRule([0.0, "Unid Tier: Rank B, tier 2", "gear->tiered;t2r2"], "Rank B - item tier 2");
-            }
-            Section("Rank C")
-            {
-                UnidTierRule([0.0, "Unid Tier: Rank C, tier 5", "gear->tiered;t5r3"], "Rank C - item tier 5");
-                UnidTierRule([0.0, "Unid Tier: Rank C, tier 4", "gear->tiered;t4r3"], "Rank C - item tier 4");
-                UnidTierRule([0.0, "Unid Tier: Rank C, tier 3", "gear->tiered;t3r3"], "Rank C - item tier 3");
-                UnidTierRule([0.0, "Unid Tier: Rank C, tier 2", "gear->tiered;t2r3"], "Rank C - item tier 2");
-            }
-            Section("Untiered")
-            {
-            UnidTierRule([0.0, "Unid Tier: Any base, special classes", "gear->tiered;specialclasses"], "Any Item - Special classes");
-            UnidTierRule([0.0, "Unid Tier: Any base, tier 5", "gear->tiered;any5"], "Any Item - Item tier 5");
-            UnidTierRule([0.0, "Unid Tier: Any base, tier 4", "gear->tiered;any4"], "Any Item - Item tier 4");
-            UnidTierRule([0.0, "Unid Tier: Any base, tier 3", "gear->tiered;any3"], "Any Item - Item tier 3");
-            UnidTierRule([0.0, "Unid Tier: Any base, tier 2", "gear->tiered;any2"], "Any Item - Item tier 2");
-            }
-
-            BaseTypeMatrix("UnidentifiedTierItems", "1.0", "Default", true, [],
-                [["Unid Tier: Rank A, tier 5", "Unid Tier: Rank A, tier 4", "Unid Tier: Rank A, tier 3", "Unid Tier: Rank A, tier 2"],
-                    ["Unid Tier: Rank B, tier 5", "Unid Tier: Rank B, tier 4", "Unid Tier: Rank B, tier 3", "Unid Tier: Rank B, tier 2"],
-                    ["Unid Tier: Rank C, tier 5", "Unid Tier: Rank C, tier 4", "Unid Tier: Rank C, tier 3", "Unid Tier: Rank C, tier 2"]]);
-        }
-
         Section("Allflame Embers & Map Enchant Currency", "AllflameEmberofTul", "E") {
             Function AllflameEmbersFunc($s, $shd = "SHD", $text) { QuickUI($s, $shd, [], $text, ["B:Allflame Ember of ", "O"]); }
             TierListToolBar();
@@ -591,12 +548,7 @@ Chapter(){
         Section("Fated Item Treatment", "Silver Coin")
         {
             Warning("Fated items are rare items modified by the Umbra league. They will roll special mods depending on your league choices. The T1/T2 items follow the filters/your tiering of rare items, but keep showing on a higher strictness. Decorators will give fated items borders as well. I don't recommend changing this section");
-            QuickUI([1.0, "Fated RankA Rings+Amulets", "rr->amuring;t1f"], "SD", ["ItemLevel"], "Jewellery Fated T1");
-            QuickUI([1.0, "Fated RankB Rings+Amulets", "rr->amuring;t2f"], "SD", ["ItemLevel"], "Jewellery Fated T2");
-            QuickUI([1.0, "Fated RankA Belts", "rr->belts;t1f"], "SD", ["ItemLevel"], "Belts Fated T1");
-            QuickUI([1.0, "Fated RankB Belts", "rr->belts;t2f"], "SD", ["ItemLevel"], "Belts Fated T2");
-            QuickUI([1.0, "Fated Rank A Gear", "rr;t1f"], "SD", ["ItemLevel"], "Fated Gear T1");
-            QuickUI([1.0, "Fated Rank B Gear", "rr;t2f"], "SD", ["ItemLevel"], "Fated Gear T2");
+            Description("The rank A and B fated jewellery, belts and gear rules are tiered by the gear matrix and live in Endgame Gear > Regular Rares.");
             Description("Anything not caught by rules above");
             QuickUI([1.0, "Other Fated items", "rr;fatedoverride"], "SD", ["ItemLevel"], "All other fated items");
             Description("Will highlight fated abyss jewels and similar gear - if it exists");
@@ -958,188 +910,327 @@ Chapter() {
     // RARES
     //===================================================================================================
 
-    Section("Endgame - Rares", "RewardJewellery.webp") {
-        // Chapter() {
-        //    SectionTitle("Endgame - Rare Tiering (lvl 68+)", "ImpClaw");
+        Section("Endgame Gear", "OrbofIntention")
+        {
+            Section("Add custom Show/Hide rule", "Firefly") {
 
-        Section("Add custom Show/Hide rule (EG rares)", "Firefly") {
+                Description("Augment the filter with entirely new rules, such as 'hide all belts', 'highlight all gemini claws in a special color', 'hide all evasion type armors, gloves, shields, and boots' or 'show all corrupted rares'.", "Additional Endgame Rules", "This section is designed to be foolproof. It will have no effect on 6 links, leveling items, elder/shaper items, uniques, atlas bases (such as Steel Rings), abyss belts, fishing rods and other special bases. These sections frequently feature the 'strictness' dropdown menu. This tool defines how many rules are overwritten by your custom rules. I recommend playing around with the loot simulator, while switching back and forth to the customizer to get familiar with this section");
 
-            Description("Augment the filter with entirely new rules, such as 'hide all belts', 'highlight all gemini claws in a special color', 'hide all evasion type armors, gloves, shields, and boots' or 'show all corrupted rares'.", "Additional Endgame Rules", "This section is designed to be foolproof. It will have no effect on 6 links, leveling items, elder/shaper items, uniques, atlas bases (such as Steel Rings), abyss belts, fishing rods and other special bases. These sections frequently feature the 'strictness' dropdown menu. This tool defines how many rules are overwritten by your custom rules. I recommend playing around with the loot simulator, while switching back and forth to the customizer to get familiar with this section");
+                Section("Highlight rares by Base", "Firefly") {
+                    Function CondShowBase ($s, $shd = "SD", $title)
+                    {
+                        QuickUI($s, $shd, ["CondTargetSelection?", "ItemLevel?", "Stats_RareGear?"], $title, ["Gear", "OS"]);
+                    }
 
-            Section("Highlight rares by Base", "Firefly") {
-                Function CondShowBase ($s, $shd = "SD", $title)
-                {
-                    QuickUI($s, $shd, ["CondTargetSelection?", "ItemLevel?", "Stats_RareGear?"], $title, ["Gear", "OS"]);
+                    Description("Give specific BaseTypes more highlighting here.");
+
+                    Conditional("?CRareShowBases", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; SetBorderColor 200 0 0; SetFontSize 38; ItemLevel >= 68; Rarity Rare; }
+                    ElementAdder_Tier("?CRareShowBases", "CondShowBase");
                 }
 
-                Description("Give specific BaseTypes more highlighting here.");
+                Section("Highlight rares by Defence Type", "Firefly") {
+                    Description("Highlight gear by their type, like Evasion or Evasion-EnergyShield items.");
 
-                Conditional("?CRareShowBases", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; SetBorderColor 200 0 0; SetFontSize 38; ItemLevel >= 68; Rarity Rare; }
-                ElementAdder_Tier("?CRareShowBases", "CondShowBase");
-            }
+                    Conditional("?CRareShowItemTypes", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; SetBorderColor 200 0 0; SetFontSize 38; ItemLevel >= 68; Rarity Rare; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields"; }
 
-            Section("Highlight rares by Defence Type", "Firefly") {
-                Description("Highlight gear by their type, like Evasion or Evasion-EnergyShield items.");
+                    Function CondShowType ($s, $shd = "SD", $title)
+                    {
+                        QuickUI($s, $shd, ["CondTargetSelection?", "ItemType", "ArmourClasses", "ItemLevel?", "Stats_RareGear?"], $title);
+                    }
 
-                Conditional("?CRareShowItemTypes", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; SetBorderColor 200 0 0; SetFontSize 38; ItemLevel >= 68; Rarity Rare; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields"; }
-
-                Function CondShowType ($s, $shd = "SD", $title)
-                {
-                    QuickUI($s, $shd, ["CondTargetSelection?", "ItemType", "ArmourClasses", "ItemLevel?", "Stats_RareGear?"], $title);
+                    ElementAdder_Tier("?CRareShowItemTypes", "CondShowType");
                 }
 
-                ElementAdder_Tier("?CRareShowItemTypes", "CondShowType");
-            }
+                Section("Highlight rares by item slot", "Firefly") {
 
-            Section("Highlight rares by item slot", "Firefly") {
+                    Function CondShowClass ($s, $shd = "SD", $title)
+                    {
+                        QuickUI($s, $shd, ["CondTargetSelection?", "AllGearClasses", "DropLevel?", "ItemLevel?", "Stats_RareGear?"], $title);
+                    }
 
-                Function CondShowClass ($s, $shd = "SD", $title)
-                {
-                    QuickUI($s, $shd, ["CondTargetSelection?", "AllGearClasses", "DropLevel?", "ItemLevel?", "Stats_RareGear?"], $title);
+                    Description("Highlight specific item classes here.");
+
+                    Conditional("?CRareShowClasses", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; SetBorderColor 200 0 0; SetFontSize 38; ItemLevel >= 68; Rarity Rare; }
+                    ElementAdder_Tier("?CRareShowClasses", "CondShowClass");
                 }
 
-                Description("Highlight specific item classes here.");
+                Section("Highlight chromatic Rares", "Chromatic") {
 
-                Conditional("?CRareShowClasses", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; SetBorderColor 200 0 0; SetFontSize 38; ItemLevel >= 68; Rarity Rare; }
-                ElementAdder_Tier("?CRareShowClasses", "CondShowClass");
-            }
+                    Function CondShowClass ($s, $shd = "SD", $title)
+                    {
+                        QuickUI($s, $shd, ["CondTargetSelection?", "AllGearClasses", "ItemLevel?", "LinkedSockets", "Sockets", "Stats_RareGear?"], $title);
+                    }
 
-            Section("Highlight chromatic Rares", "Chromatic") {
+                    Description("By default rares have a higher evaluation priority than chromatic recipes. This can be changed here.");
 
-                Function CondShowClass ($s, $shd = "SD", $title)
-                {
-                    QuickUI($s, $shd, ["CondTargetSelection?", "AllGearClasses", "ItemLevel?", "LinkedSockets", "Sockets", "Stats_RareGear?"], $title);
+                    Conditional("?CRareShowRGB", ["c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; SetBorderColor 0 0 0; SetBackgroundColor 150 150 150; SetFontSize 40; ItemLevel >= 68; Rarity Rare; SocketGroup RGB; }
+                    ElementAdder_Tier("?CRareShowRGB", "CondShowClass");
                 }
 
-                Description("By default rares have a higher evaluation priority than chromatic recipes. This can be changed here.");
+                Section("Hide rares by Base", "Annulment") {
+                    Function CondHideBase ($s, $shd = "HD", $title)
+                    {
+                        QuickUI($s, $shd, ["CondTargetSelection?", "ItemLevel?", "DropLevel?", "LinkedSockets?", "Stats_RareGear?"], $title, ["Gear", "OS"]);
+                    }
 
-                Conditional("?CRareShowRGB", ["c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; SetBorderColor 0 0 0; SetBackgroundColor 150 150 150; SetFontSize 40; ItemLevel >= 68; Rarity Rare; SocketGroup RGB; }
-                ElementAdder_Tier("?CRareShowRGB", "CondShowClass");
-            }
-
-            Section("Hide rares by Base", "Annulment") {
-                Function CondHideBase ($s, $shd = "HD", $title)
-                {
-                    QuickUI($s, $shd, ["CondTargetSelection?", "ItemLevel?", "DropLevel?", "LinkedSockets?", "Stats_RareGear?"], $title, ["Gear", "OS"]);
+                    Conditional("?CRareHideBases", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Hide; SetFontSize 18; ItemLevel >= 68; Rarity Rare; }
+                    ElementAdder_Tier("?CRareHideBases", "CondHideBase");
                 }
 
-                Conditional("?CRareHideBases", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Hide; SetFontSize 18; ItemLevel >= 68; Rarity Rare; }
-                ElementAdder_Tier("?CRareHideBases", "CondHideBase");
-            }
+                Section("Hide rares by Defence Type", "Annulment") {
+                    Conditional("?CRareHideItemTypes", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Hide; ItemLevel >= 68; Rarity Rare; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields"; }
 
-            Section("Hide rares by Defence Type", "Annulment") {
-                Conditional("?CRareHideItemTypes", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Hide; ItemLevel >= 68; Rarity Rare; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields"; }
+                    Function CondHideType ($s, $shd = "HD", $title)
+                    {
+                        QuickUI($s, $shd, ["CondTargetSelection?", "ItemType", "ArmourClasses", "ItemLevel?", "Stats_RareGear?"], $title);
+                    }
 
-                Function CondHideType ($s, $shd = "HD", $title)
-                {
-                    QuickUI($s, $shd, ["CondTargetSelection?", "ItemType", "ArmourClasses", "ItemLevel?", "Stats_RareGear?"], $title);
+                    ElementAdder_Tier("?CRareHideItemTypes", "CondHideType");
                 }
 
-                ElementAdder_Tier("?CRareHideItemTypes", "CondHideType");
-            }
+                Section("Hide rares by item slot", "Annulment") {
+                    Function CondHideClass ($s, $shd = "HD", $title)
+                    {
+                        QuickUI($s, $shd, ["CondTargetSelection?", "AllGearClasses", "ItemLevel?", "DropLevel?", "Stats_RareGear?"], $title);
+                    }
 
-            Section("Hide rares by item slot", "Annulment") {
-                Function CondHideClass ($s, $shd = "HD", $title)
-                {
-                    QuickUI($s, $shd, ["CondTargetSelection?", "AllGearClasses", "ItemLevel?", "DropLevel?", "Stats_RareGear?"], $title);
+                    Description("Hide uninteresting items, such as bows for melee characters or melee weapons for casters.");
+
+                    Conditional("?CRareHideClasses", ["c3.gear.itemtiered.all",  "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Hide; SetFontSize 18; ItemLevel >= 68; Rarity Rare; }
+                    ElementAdder_Tier("?CRareHideClasses", "CondHideClass");
                 }
 
-                Description("Hide uninteresting items, such as bows for melee characters or melee weapons for casters.");
+                Section("Hide rares by Rank", "Annulment") {
+                    Description("Note: The section 'hide and highlight rares by type' section can be used to achieve the same result, while also having control over classes and levels.");
+                    Conditional("?CRareSimpleHide", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Hide; Class "Helmets" "Gloves" "Boots" "Body Armours" "Shields" "Quivers" "Wands" "Rune Daggers" "Warstaves" "Daggers" "Sceptres" "Bows" "Claws" "One Hand Swords" "One Hand Axes" "One Hand Maces" "Staves" "Two Hand Swords" "Two Hand Axes" "Two Hand Maces"; SetFontSize 18; ItemLevel >= 68; Rarity Rare; }
+                    QuickUI("?CRareSimpleHide", "HD", ["CondTargetSelection?", "ItemLevel"], "Hide Rares By Rank");
+                }
 
-                Conditional("?CRareHideClasses", ["c3.gear.itemtiered.all",  "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Hide; SetFontSize 18; ItemLevel >= 68; Rarity Rare; }
-                ElementAdder_Tier("?CRareHideClasses", "CondHideClass");
+                Section("Corrupted Rares Custom Rules", "VaalOrb")
+                {
+                    Conditional("?CorruptedRares", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; Corrupted True; Rarity Rare; ItemLevel >= 68; SetFontSize 28; SetBorderColor 180 70 0; }
+                    QuickUI("?CorruptedRares", "SD", ["AllGearClasses", "ItemLevel?", "DropLevel?", "CorruptedMods", "Sockets?", "CondTargetSelection?"], "Corrupted Rares");
+                }
             }
 
-            Section("Hide rares by Rank", "Annulment") {
-                Description("Note: The section 'hide and highlight rares by type' section can be used to achieve the same result, while also having control over classes and levels.");
-                Conditional("?CRareSimpleHide", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Hide; Class "Helmets" "Gloves" "Boots" "Body Armours" "Shields" "Quivers" "Wands" "Rune Daggers" "Warstaves" "Daggers" "Sceptres" "Bows" "Claws" "One Hand Swords" "One Hand Axes" "One Hand Maces" "Staves" "Two Hand Swords" "Two Hand Axes" "Two Hand Maces"; SetFontSize 18; ItemLevel >= 68; Rarity Rare; }
-                QuickUI("?CRareSimpleHide", "HD", ["CondTargetSelection?", "ItemLevel"], "Hide Rares By Rank");
+            Description("The table at the bottom controls the tiering in all sections below.");
+
+            Function UnidTierRule($s, $title) { QuickUI($s, "SH", ["Rarity", "UnidentifiedItemTier", "ItemLevel?", "DropLevel?", "Corrupted?"], $title); }
+
+            // moved here from their own sections (same rule names, so saved rule edits survive; their old per-section matrices are gone)
+            Section("Fractured Items", "FracturingOrb") {
+                Description("Special item classes and fractured + delve/veiled mod combos are in 'Exotic Basetypes: Special Cases'.");
+                QuickUI([0.1, "Fractured items, tier 1", "exotic->fractured;fractt1"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?", "Quality?"], "Rank A");
+                QuickUI([0.1, "Fractured items, tier 2", "exotic->fractured;fractt2"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?", "Quality?"], "Rank B");
+                QuickUI([0.1, "Fractured items, tier 3", "exotic->fractured;fractt3"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?", "Quality?"], "Rank C");
+                QuickUI([0.0, "Fractured items, others", "exotic->fractured;fractothers"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?", "Quality?"], "Rank D/Untiered");
             }
 
-            Section("Corrupted Rares Custom Rules", "VaalOrb")
+            Section("Memory-Stranded Items", "OrbofIntention") {
+                Function StrandRule($s) { QuickUI($s, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]); }
+                StrandRule([0.0, "Rank A, high strands", "gear->memorystrand;t1high"]);
+                StrandRule([0.0, "Rank A", "gear->memorystrand;t1"]);
+                StrandRule([0.0, "Rank B, high strands", "gear->memorystrand;t2high"]);
+                StrandRule([0.0, "Rank B", "gear->memorystrand;t2"]);
+                StrandRule([0.0, "Rank C, high strands", "gear->memorystrand;t3high"]);
+                StrandRule([0.0, "Rank C", "gear->memorystrand;t3"]);
+                StrandRule([0.0, "Rank D, high strands, High", "gear->memorystrand;anyhigh"]);
+                StrandRule([0.0, "Rank D", "gear->memorystrand;any"]);
+            }
+
+            // one rule per tag (no merging via a shared name); the matrix groups them per rank in sub-arrays, referenced by title
+            Section("Tiered Rares (Unidentified Tier 2-5)", "Foulborn Exalted Orb")
             {
-                Conditional("?CorruptedRares", ["c3.gear.itemtiered.all", "c4.rare.trinkets.all", "c4.rare.trinkets.all", "c4.rare.t3.all", "c4.rare.idhandling.all", "c4.rare.t2.all", "c4.rare.t1.all", "c5.gear.crafting86.all"]) { Show; Corrupted True; Rarity Rare; ItemLevel >= 68; SetFontSize 28; SetBorderColor 180 70 0; }
-                QuickUI("?CorruptedRares", "SD", ["AllGearClasses", "ItemLevel?", "DropLevel?", "CorruptedMods", "Sockets?", "CondTargetSelection?"], "Corrupted Rares");
+                Section("Rank A")
+                {
+                    UnidTierRule([0.0, "Unid Tier: Rank A, tier 5", "gear->tiered;t5r1"], "Rank A - item tier 5");
+                    UnidTierRule([0.0, "Unid Tier: Rank A, tier 4", "gear->tiered;t4r1"], "Rank A - item tier 4");
+                    UnidTierRule([0.0, "Unid Tier: Rank A, tier 3", "gear->tiered;t3r1"], "Rank A - item tier 3");
+                    UnidTierRule([0.0, "Unid Tier: Rank A, tier 2", "gear->tiered;t2r1"], "Rank A - item tier 2");
+                }
+                Section("Rank B")
+                {
+                    UnidTierRule([0.0, "Unid Tier: Rank B, tier 5", "gear->tiered;t5r2"], "Rank B - item tier 5");
+                    UnidTierRule([0.0, "Unid Tier: Rank B, tier 4", "gear->tiered;t4r2"], "Rank B - item tier 4");
+                    UnidTierRule([0.0, "Unid Tier: Rank B, tier 3", "gear->tiered;t3r2"], "Rank B - item tier 3");
+                    UnidTierRule([0.0, "Unid Tier: Rank B, tier 2", "gear->tiered;t2r2"], "Rank B - item tier 2");
+                }
+                Section("Rank C")
+                {
+                    UnidTierRule([0.0, "Unid Tier: Rank C, tier 5", "gear->tiered;t5r3"], "Rank C - item tier 5");
+                    UnidTierRule([0.0, "Unid Tier: Rank C, tier 4", "gear->tiered;t4r3"], "Rank C - item tier 4");
+                    UnidTierRule([0.0, "Unid Tier: Rank C, tier 3", "gear->tiered;t3r3"], "Rank C - item tier 3");
+                    UnidTierRule([0.0, "Unid Tier: Rank C, tier 2", "gear->tiered;t2r3"], "Rank C - item tier 2");
+                }
+                Section("Untiered / Other")
+                {
+                    UnidTierRule([0.0, "Unid Tier: Any base, tier 5", "gear->tiered;any5"], "Any Item - Item tier 5");
+                    UnidTierRule([0.0, "Unid Tier: Any base, tier 4", "gear->tiered;any4"], "Any Item - Item tier 4");
+                    UnidTierRule([0.0, "Unid Tier: Any base, tier 3", "gear->tiered;any3"], "Any Item - Item tier 3");
+                    UnidTierRule([0.0, "Unid Tier: Any base, tier 2", "gear->tiered;any2"], "Any Item - Item tier 2");
+                }
             }
+
+            Section("Tiered Magics (Unidentified Tier 2-5)", "Foulborn Regal Orb")
+            {
+                Section("Rank A")
+                {
+                    UnidTierRule([0.0, "Unid Tier: Rank A, tier 5, magic", "gear->tiered;t5r1m"], "Rank A - magic, item tier 5");
+                    UnidTierRule([0.0, "Unid Tier: Rank A, tier 4, magic", "gear->tiered;t4r1m"], "Rank A - magic, item tier 4");
+                    UnidTierRule([0.0, "Unid Tier: Rank A, tier 3, magic", "gear->tiered;t3r1m"], "Rank A - magic, item tier 3");
+                }
+                Section("Rank B")
+                {
+                    UnidTierRule([0.0, "Unid Tier: Rank B, tier 5, magic", "gear->tiered;t5r2m"], "Rank B - magic, item tier 5");
+                    UnidTierRule([0.0, "Unid Tier: Rank B, tier 4, magic", "gear->tiered;t4r2m"], "Rank B - magic, item tier 4");
+                }
+                Section("Rank C")
+                {
+                    UnidTierRule([0.0, "Unid Tier: Rank C, tier 5, magic", "gear->tiered;t5r3m"], "Rank C - magic, item tier 5");
+                }
+                Section("Untiered / Other")
+                {
+                    UnidTierRule([0.0, "Unid Tier: Any base, tier 4, magic", "gear->tiered;any4m"], "Any Item - magic, item tier 4");
+                    UnidTierRule([0.0, "Unid Tier: Any base, tier 3, magic", "gear->tiered;any3m"], "Any Item - magic, item tier 3");
+                    UnidTierRule([0.0, "Unid Tier: Any base, tier 2, magic", "gear->tiered;any2m"], "Any Item - magic, item tier 2");
+                }
+            }
+
+            Section("Veiled Items", "VeiledChaosOrb") {
+                QuickUI([0.0, "Rank A - Veiled", "rare->exotic->veiled;t1"], "SH");
+                QuickUI([0.0, "Rank B - Veiled", "rare->exotic->veiled;t2"], "SH");
+                QuickUI([0.0, "Rank C - Veiled", "rare->exotic->veiled;t3"], "SH");
+                QuickUI([0.0, "Other Veiled Gear", "rare->exotic->veiled;any"], "SH");
+            }
+
+            // moved here from Endgame Rares, Fated Item Treatment and Endgame - Special Bases & Crafting: the gear matrix controls them (same rule names, so saved rule edits survive)
+            Section("Regular Rares", "RoyalBurgonet") {
+                Section("Hide Corrupted, Outleveled, [...] Rares", "WisdomScroll") {
+                    Description("These rules are enabled in higher strictness. They hide lower rares if they drop in high level zones.");
+                    QuickUI([0.0, "Hide Lower Rares in High Maps 1", "hidelayer;rrihide1"], "HD", ["ItemLevel?", "AreaLevel", "DropLevel", "AllGearClasses"], "Hide <75 in 82+ Zones: Very-Strict", []);
+                    QuickUI([0.0, "Hide Lower Rares in High Maps 2", "hidelayer;rrihide2"], "HD", ["ItemLevel?", "AreaLevel", "DropLevel", "AllGearClasses"], "Hide <60 in 82+ Zones: Strict", []);
+                    QuickUI([0.0, "Hide Lower Rares in High Maps 3", "hidelayer;rrihide3"], "HD", ["ItemLevel?", "AreaLevel", "DropLevel", "AllGearClasses"], "Hide <50 in 78+ Zones: Strict", []);
+                    QuickUI([0.0, "Hide Lower Rares in High Maps 4", "hidelayer;rrihide4"], "HD", ["ItemLevel?", "AreaLevel", "DropLevel", "AllGearClasses"], "Hide <40 in 73+ Zones: Semi-Strict", []);
+
+                    Description("By default the filter will hide all (unidentified) corrupted/mirrored rares without an implicit. This of course excludes 6-links and all kinds of other exotic items");
+                    QuickUI([0.0, "Unidentified Corrupted rares with 0 custom mods", "hidelayer;corruptedrares"], "SHD", ["AllGearClasses", "ItemLevel?", "DropLevel?", "Mirrored?", "Identified?", "Corrupted?", "CorruptedMods"], "Unid corrupted rares: no implicit");
+                    QuickUI([0.0, "Unidentified Mirrored rares with 0  custom mods", "hidelayer;mirroredrares"], "SHD", ["AllGearClasses", "ItemLevel?", "DropLevel?", "Mirrored?", "Identified?", "Corrupted?", "CorruptedMods"], "Unid mirrorred rares: no implicit");
+
+                    Description("The filter comes with a system to check if an identified rare has interesting stat combos. Identified rares drop rarely, but if NO statcombo was detected, you might consider hiding them. This can be done here.");
+                    QuickUI([1.0, "Identified endgame rares", "rr;identifieditemhandling"], "SHD", ["AllGearClasses", "ItemLevel?", "DropLevel?", "Mirrored?", "Identified?", "Corrupted?", "CorruptedMods"], "Hide: T3 lower identified rares", [], "The filter will check identified rares for interesting mod combinations and highlight these items. By setting this rule to HIDE all items that have NOT passed the 'interesting identified mods check' will be hidden. This is useful if you're still searching for specific rare combinations, but would like to reduce the number of items visible.");
+                    QuickUI([1.0, "Hide remaining identified rares", "rareoptional;idhider"], "HD", ["ItemLevel", "DropLevel", "AllGearClasses"], "Hide ALL identified rares", [], "Hide all remaining identified items that were not highlighted by the mod filtering rules.");
+                }
+
+                Section("Decorators", "Chromatic") {
+                    Description("Decorators highlight specific characteristics of an item, by changing the appearance, without deciding whether it is hidden or shown.");
+
+                    QuickUI([1.0, "Endgame rare deco tiny", "decorators->rareeg;tinyrares"], "SD", ["Width", "Height"], "Tiny");
+                    QuickUI([1.0, "Endgame rare deco medium 1", "decorators->rareeg;mediumrares1"], "SD", ["Width", "Height"], "Medium (1x3)");
+                    QuickUI([1.0, "Endgame rare deco medium 2", "decorators->rareeg;mediumrares2"], "SD", ["Width", "Height"], "Medium (2x2)");
+                    QuickUI([1.0, "Endgame rare deco large", "decorators->rareeg;largerares"], "SD", ["Width", "Height"], "Large");
+                    QuickUI([1.0, "Endgame rare deco ilvl 86", "decorators->rareeg;topilvl86"], "SD", ["ItemLevel"], "ItemLevel 86");
+                    QuickUI([1.0, "Endgame rare deco ilvl 85", "decorators->rareeg;topilvl85"], "SD", ["ItemLevel"], "ItemLevel 85");
+                    QuickUI([1.0, "Endgame rare deco ilvl 84", "decorators->rareeg;topilvl84"], "SD", ["ItemLevel"], "ItemLevel 84");
+                    QuickUI([1.0, "Endgame rare deco ilvl 83", "decorators->rareeg;topilvl83"], "SD", ["ItemLevel"], "ItemLevel 83");
+                    QuickUI([1.0, "Endgame rare deco ilvl 75", "decorators->rareeg;ilvl75"], "SD", ["ItemLevel"], "ItemLevel 75");
+                    QuickUI([1.0, "Endgame rare deco ilvl 68", "decorators->rareeg;ilvl68"], "SD", ["ItemLevel"], "ItemLevel 68");
+                    QuickUI([1.0, "Endgame rare deco corrupted implicit", "decorators->rareeg;corruptedraresimplicit"], "SD", ["Corrupted", "CorruptedMods"], "Corrupted Implicit");
+                    QuickUI([1.0, "Endgame rare deco corrupted", "decorators->rareeg;corruptedrares"], "SD", ["Corrupted", "CorruptedMods"], "Corrupted - No implicit");
+                    QuickUI([1.0, "Endgame fated items", "decorators->rareeg;fatedgear"], "SD", ["ItemLevel"], "Fated Items");
+                    QuickUI([1.0, "Endgame rare deco 4 links", "decorators->rareeg;fourlinkedrares"], "SD", ["Corrupted", "CorruptedMods"], "4 Links");
+                }
+
+                // merged from 'Regular Rare Weapons and Armours' + 'Regular Rare Jewellery'; the accordions below moved here from the 'Endgame - Rares' chapter
+                Title("Weapons and Armours");
+                Function EgRaresArmours($s, $title) { QuickUI($s, "SH", ["BaseDefencePercentile?", "ItemLevel", "Quality?", "AreaLevel", "Corrupted?", "Identified?"], $title); }
+
+                Search T1Wep(3.0, "Tier 1 rares", "rr;t1") { }
+                Search T2Wep(3.0, "Tier 2 rares", "rr;t2") { }
+                Search T3Dagger(3.0, "Tier 3 rares", "rr;t3") { }
+                Search T5(3.0, "Endgame Tier 5 Rares", "rr;t5") { }
+
+                EgRaresArmours(T1Wep, "Rank A");
+                EgRaresArmours(T2Wep, "Rank B");
+                EgRaresArmours(T3Dagger, "Rank C");
+                EgRaresArmours(T5, "Rank E");
+
+                Title("Jewellery");
+                Search S1(1.0, "Rare rings/amulets T1", "rr->amuring;t1") { }
+                Search S2(1.0, "Rare rings/amulets T2", "rr->amuring;t2") { }
+                Search S3(1.0, "Rare rings/amulets T3", "rr->amuring;t3") { }
+
+                Search B1(1.0, "Rare belts T1", "rr->belts;t1") { }
+                Search B2(1.0, "Rare belts T2", "rr->belts;t2") { }
+                Search B3(1.0, "Rare belts T3", "rr->belts;t3") { }
+
+                QuickUI(S1, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank A - Rings/Amulets");
+                QuickUI(B1, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank A - Belts");
+                QuickUI(S2, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank B - Rings/Amulets");
+                QuickUI(B2, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank B - Belts");
+                QuickUI(S3, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank C - Rings/Amulets");
+                QuickUI(B3, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank C - Belts");
+            }
+
+            Section("Fated Items (Optional Highlight)", "Silver Coin") {
+                QuickUI([1.0, "Fated RankA Rings+Amulets", "rr->amuring;t1f"], "SD", ["ItemLevel"], "Jewellery Fated T1");
+                QuickUI([1.0, "Fated RankB Rings+Amulets", "rr->amuring;t2f"], "SD", ["ItemLevel"], "Jewellery Fated T2");
+                QuickUI([1.0, "Fated RankA Belts", "rr->belts;t1f"], "SD", ["ItemLevel"], "Belts Fated T1");
+                QuickUI([1.0, "Fated RankB Belts", "rr->belts;t2f"], "SD", ["ItemLevel"], "Belts Fated T2");
+                QuickUI([1.0, "Fated Rank A Gear", "rr;t1f"], "SD", ["ItemLevel"], "Fated Gear T1");
+                QuickUI([1.0, "Fated Rank B Gear", "rr;t2f"], "SD", ["ItemLevel"], "Fated Gear T2");
+            }
+
+            Section("High Level Crafting Bases", "CraftingUnlockObject.webp") {
+                Description("High level, specific crafting bases are in high demand early in the league and can be useful in SSF environments. This section handles non-influenced versions of these items.");
+
+                Title("Control IF and HOW a tier is shown");
+
+                Function RarityCraftBox ($s, $text) { QuickUI($s, "SD", ["ItemLevel?", "Rarity", "Quality?", "AreaLevel?", "BaseDefencePercentile?", "AllGearClasses?"], $text); }
+
+                DeepSearch T1(4.0, "86 normal crafting bases T1", "crafting->generalgear;t1_86") { ItemLevel 86; Rarity Normal; BaseType "Steel Ring"; }
+                DeepSearch T1(4.0, "85 normal crafting bases T1", "crafting->generalgear;t1_85") { ItemLevel 84; Rarity Normal; BaseType "Steel Ring"; }
+                DeepSearch T1(4.0, "84 normal crafting bases T1", "crafting->generalgear;t1_84") { ItemLevel 84; Rarity Normal; BaseType "Steel Ring"; }
+                DeepSearch T1(4.0, "83 normal crafting bases T1", "crafting->generalgear;t1_83") { ItemLevel 84; Rarity Normal; BaseType "Steel Ring"; }
+
+                DeepSearch T2(4.0, "86 normal crafting bases T2", "crafting->generalgear;t2_86") { ItemLevel 86; Rarity Normal; BaseType "Bone Helmet"; }
+                DeepSearch T2(4.0, "85 normal crafting bases T2", "crafting->generalgear;t2_85") { ItemLevel 84; Rarity Normal; BaseType "Bone Helmet"; }
+                DeepSearch T2(4.0, "84 normal crafting bases T2", "crafting->generalgear;t2_84") { ItemLevel 84; Rarity Normal; BaseType "Bone Helmet"; }
+                DeepSearch T2(4.0, "83 normal crafting bases T2", "crafting->generalgear;t2_83") { ItemLevel 84; Rarity Normal; BaseType "Bone Helmet"; }
+
+                DeepSearch T3(4.0, "86 normal crafting bases T3", "crafting->generalgear;t3_86") { ItemLevel 86; Rarity Normal; BaseType "Lion Pelt"; }
+                DeepSearch T3(4.0, "85 normal crafting bases T3", "crafting->generalgear;t3_85") { ItemLevel 84; Rarity Normal; BaseType "Lion Pelt"; }
+                DeepSearch T3(4.0, "84 normal crafting bases T3", "crafting->generalgear;t3_84") { ItemLevel 84; Rarity Normal; BaseType "Lion Pelt"; }
+                DeepSearch T3(4.0, "83 normal crafting bases T3", "crafting->generalgear;t3_83") { ItemLevel 84; Rarity Normal; BaseType "Lion Pelt"; }
+
+                Warning("Itemlevel matters a LOT. Crafting bases are grouped by level. Example: Any Gloves will be part of and ONLY of the level 85 rules.");
+                Title("LEVEL 86: Body Armours, Boots, Shields, Bows, Belts, Quivers");
+                RarityCraftBox(T1:0, "Rank A - ILVL86+");
+                RarityCraftBox(T2:0, "Rank B - ILVL86+");
+                RarityCraftBox(T3:0, "Rank C - ILVL86+");
+
+                Title("LEVEL 85: Amulets, Gloves, Helmets");
+                RarityCraftBox(T1:1, "Rank A - ILVL85+");
+                RarityCraftBox(T2:1, "Rank B - ILVL85+");
+                RarityCraftBox(T3:1, "Rank C - ILVL85+");
+
+                Title("LEVEL 84: Caster Weapons & Rings");
+                RarityCraftBox(T1:2, "Rank A - ILVL84+");
+                RarityCraftBox(T2:2, "Rank B - ILVL84+");
+                RarityCraftBox(T3:2, "Rank C - ILVL84+");
+
+                Title("LEVEL 83: All Attack Weapons");
+                RarityCraftBox(T1:3, "Rank A - ILVL83+");
+                RarityCraftBox(T2:3, "Rank B - ILVL83+");
+                RarityCraftBox(T3:3, "Rank C - ILVL83+");
+            }
+
+            Title("Control WHAT items are in what tier:");
+            // cells reference rules of other sections by name (MergedSplit routes each rule like its old matrix did); it must come after all of them
+            BaseTypeMatrix("EgGearTiers", "1.0", "MergedSplit", true, ["Life Flasks", "Mana Flasks", "Utility Flasks", "Jewels", "Abyss Jewels"],
+                [["Unid Tier: Rank A, tier 5", "Unid Tier: Rank A, tier 4", "Unid Tier: Rank A, tier 3", "Unid Tier: Rank A, tier 2", "Unid Tier: Rank A, tier 5, magic", "Unid Tier: Rank A, tier 4, magic", "Unid Tier: Rank A, tier 3, magic", "Fractured items, tier 1", "Rank A - Veiled", "Rank A, high strands", "Rank A", "Tier 1 rares", "Fated Rank A Gear", "Rare rings/amulets T1", "Rare belts T1", "Fated RankA Rings+Amulets", "Fated RankA Belts", "86 normal crafting bases T1", "85 normal crafting bases T1", "84 normal crafting bases T1", "83 normal crafting bases T1"],
+                    ["Unid Tier: Rank B, tier 5", "Unid Tier: Rank B, tier 4", "Unid Tier: Rank B, tier 3", "Unid Tier: Rank B, tier 2", "Unid Tier: Rank B, tier 5, magic", "Unid Tier: Rank B, tier 4, magic", "Fractured items, tier 2", "Rank B - Veiled", "Rank B, high strands", "Rank B", "Tier 2 rares", "Fated Rank B Gear", "Rare rings/amulets T2", "Rare belts T2", "Fated RankB Rings+Amulets", "Fated RankB Belts", "86 normal crafting bases T2", "85 normal crafting bases T2", "84 normal crafting bases T2", "83 normal crafting bases T2"],
+                    ["Unid Tier: Rank C, tier 5", "Unid Tier: Rank C, tier 4", "Unid Tier: Rank C, tier 3", "Unid Tier: Rank C, tier 2", "Unid Tier: Rank C, tier 5, magic", "Fractured items, tier 3", "Rank C - Veiled", "Rank C, high strands", "Rank C", "Tier 3 rares", "Rare rings/amulets T3", "Rare belts T3", "86 normal crafting bases T3", "85 normal crafting bases T3", "84 normal crafting bases T3", "83 normal crafting bases T3"]]);
         }
-
-        Section("Hide Corrupted, Outleveled, [...] Rares", "WisdomScroll") {
-            Description("These rules are enabled in higher strictness. They hide lower rares if they drop in high level zones.");
-            QuickUI([0.0, "Hide Lower Rares in High Maps 1", "hidelayer;rrihide1"], "HD", ["ItemLevel?", "AreaLevel", "DropLevel", "AllGearClasses"], "Hide <75 in 82+ Zones: Very-Strict", []);
-            QuickUI([0.0, "Hide Lower Rares in High Maps 2", "hidelayer;rrihide2"], "HD", ["ItemLevel?", "AreaLevel", "DropLevel", "AllGearClasses"], "Hide <60 in 82+ Zones: Strict", []);
-            QuickUI([0.0, "Hide Lower Rares in High Maps 3", "hidelayer;rrihide3"], "HD", ["ItemLevel?", "AreaLevel", "DropLevel", "AllGearClasses"], "Hide <50 in 78+ Zones: Strict", []);
-            QuickUI([0.0, "Hide Lower Rares in High Maps 4", "hidelayer;rrihide4"], "HD", ["ItemLevel?", "AreaLevel", "DropLevel", "AllGearClasses"], "Hide <40 in 73+ Zones: Semi-Strict", []);
-
-            Description("By default the filter will hide all (unidentified) corrupted/mirrored rares without an implicit. This of course excludes 6-links and all kinds of other exotic items");
-            QuickUI([0.0, "Unidentified Corrupted rares with 0 custom mods", "hidelayer;corruptedrares"], "SHD", ["AllGearClasses", "ItemLevel?", "DropLevel?", "Mirrored?", "Identified?", "Corrupted?", "CorruptedMods"], "Unid corrupted rares: no implicit");
-            QuickUI([0.0, "Unidentified Mirrored rares with 0  custom mods", "hidelayer;mirroredrares"], "SHD", ["AllGearClasses", "ItemLevel?", "DropLevel?", "Mirrored?", "Identified?", "Corrupted?", "CorruptedMods"], "Unid mirrorred rares: no implicit");
-
-            Description("The filter comes with a system to check if an identified rare has interesting stat combos. Identified rares drop rarely, but if NO statcombo was detected, you might consider hiding them. This can be done here.");
-            QuickUI([1.0, "Identified endgame rares", "rr;identifieditemhandling"], "SHD", ["AllGearClasses", "ItemLevel?", "DropLevel?", "Mirrored?", "Identified?", "Corrupted?", "CorruptedMods"], "Hide: T3 lower identified rares", [], "The filter will check identified rares for interesting mod combinations and highlight these items. By setting this rule to HIDE all items that have NOT passed the 'interesting identified mods check' will be hidden. This is useful if you're still searching for specific rare combinations, but would like to reduce the number of items visible.");
-            QuickUI([1.0, "Hide remaining identified rares", "rareoptional;idhider"], "HD", ["ItemLevel", "DropLevel", "AllGearClasses"], "Hide ALL identified rares", [], "Hide all remaining identified items that were not highlighted by the mod filtering rules.");
-        }
-
-        Section("Decorators", "Chromatic") {
-            Description("Decorators highlight specific characteristics of an item, by changing the appearance, without deciding whether it is hidden or shown.");
-
-            QuickUI([1.0, "Endgame rare deco tiny", "decorators->rareeg;tinyrares"], "SD", ["Width", "Height"], "Tiny");
-            QuickUI([1.0, "Endgame rare deco medium 1", "decorators->rareeg;mediumrares1"], "SD", ["Width", "Height"], "Medium (1x3)");
-            QuickUI([1.0, "Endgame rare deco medium 2", "decorators->rareeg;mediumrares2"], "SD", ["Width", "Height"], "Medium (2x2)");
-            QuickUI([1.0, "Endgame rare deco large", "decorators->rareeg;largerares"], "SD", ["Width", "Height"], "Large");
-            QuickUI([1.0, "Endgame rare deco ilvl 86", "decorators->rareeg;topilvl86"], "SD", ["ItemLevel"], "ItemLevel 86");
-            QuickUI([1.0, "Endgame rare deco ilvl 85", "decorators->rareeg;topilvl85"], "SD", ["ItemLevel"], "ItemLevel 85");
-            QuickUI([1.0, "Endgame rare deco ilvl 84", "decorators->rareeg;topilvl84"], "SD", ["ItemLevel"], "ItemLevel 84");
-            QuickUI([1.0, "Endgame rare deco ilvl 83", "decorators->rareeg;topilvl83"], "SD", ["ItemLevel"], "ItemLevel 83");
-            QuickUI([1.0, "Endgame rare deco ilvl 75", "decorators->rareeg;ilvl75"], "SD", ["ItemLevel"], "ItemLevel 75");
-            QuickUI([1.0, "Endgame rare deco ilvl 68", "decorators->rareeg;ilvl68"], "SD", ["ItemLevel"], "ItemLevel 68");
-            QuickUI([1.0, "Endgame rare deco corrupted implicit", "decorators->rareeg;corruptedraresimplicit"], "SD", ["Corrupted", "CorruptedMods"], "Corrupted Implicit");
-            QuickUI([1.0, "Endgame rare deco corrupted", "decorators->rareeg;corruptedrares"], "SD", ["Corrupted", "CorruptedMods"], "Corrupted - No implicit");
-            QuickUI([1.0, "Endgame fated items", "decorators->rareeg;fatedgear"], "SD", ["ItemLevel"], "Fated Items");
-            QuickUI([1.0, "Endgame rare deco 4 links", "decorators->rareeg;fourlinkedrares"], "SD", ["Corrupted", "CorruptedMods"], "4 Links");
-        }
-
-        Section("Jewellery", "RewardJewellery.webp") {
-            Search S1(1.0, "Rare rings/amulets T1", "rr->amuring;t1") { }
-            Search S2(1.0, "Rare rings/amulets T2", "rr->amuring;t2") { }
-            Search S3(1.0, "Rare rings/amulets T3", "rr->amuring;t3") { }
-
-            Search B1(1.0, "Rare belts T1", "rr->belts;t1") { }
-            Search B2(1.0, "Rare belts T2", "rr->belts;t2") { }
-            Search B3(1.0, "Rare belts T3", "rr->belts;t3") { }
-
-            QuickUI(S1, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank A - Rings/Amulets");
-            QuickUI(B1, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank A - Belts");
-            QuickUI(S2, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank B - Rings/Amulets");
-            QuickUI(B2, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank B - Belts");
-            QuickUI(S3, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank C - Rings/Amulets");
-            QuickUI(B3, "SD", ["AreaLevel","ItemLevel", "Corrupted?", "Identified?"], "Rank C - Belts");
-
-            BaseTypeMatrix("EgRaresJewellery", "1.0", "ClassSplit", false, [], [[S1, B1, Fated RankA Rings+Amulets, Fated RankA Belts], [S2, B2, Fated RankB Rings+Amulets, Fated RankB Belts], [S3, B3]]);
-        }
-
-        Section("Weapons and Armours", "RoyalBurgonet") {
-            Function EgRaresArmours($s, $title) { QuickUI($s, "SH", ["BaseDefencePercentile?", "ItemLevel", "Quality?", "AreaLevel", "Corrupted?", "Identified?"], $title); }
-
-            Search T1Wep(3.0, "Tier 1 rares", "rr;t1") { }
-            Search T2Wep(3.0, "Tier 2 rares", "rr;t2") { }
-            Search T3Dagger(3.0, "Tier 3 rares", "rr;t3") { }
-            Search T4(3.0, "Endgame Tier 4 Rares", "rr;t4") { }
-            Search T5(3.0, "Endgame Tier 5 Rares", "rr;t5") { }
-
-            EgRaresArmours(T1Wep, "Rank A");
-            EgRaresArmours(T2Wep, "Rank B");
-            EgRaresArmours(T3Dagger, "Rank C");
-            EgRaresArmours(T4, "Rank D");
-            EgRaresArmours(T5, "Rank E");
-
-            BaseTypeMatrix("EgRaresGear", "1.0", "Default", true, [],
-                [[T1Wep, Fated Rank A Gear],
-                    [T2Wep, Fated Rank B Gear],
-                    [T3Dagger],
-                    [T4]]
-            );
-        }
-    }
 
     //===================================================================================================
     // CRAFTING
@@ -1169,90 +1260,6 @@ Chapter() {
 
             // matrix tiers reference the QuickUI rules above by their title
             BaseTypeMatrix("ExoticBases", "1.0", "Default", false, [], [["Exotic Bases Rank A"], ["Exotic Bases Rank B"], ["Exotic Bases Rank C"], ["Exotic Bases Rank D"], ["Exotic Bases Rank E"]], "AnyByTier");
-        }
-
-        Section("Memory-Stranded Items", "OrbofIntention")
-        {
-            Search S0(0.0, "Rank A, high strands", "gear->memorystrand;t1high") {}
-            Search S0(0.0, "Rank A", "gear->memorystrand;t1") {}
-            Search S1(0.0, "Rank B, high strands", "gear->memorystrand;t2high") {}
-            Search S1(0.0, "Rank B", "gear->memorystrand;t2") {}
-            Search S2(0.0, "Rank C, high strands", "gear->memorystrand;t3high") {}
-            Search S2(0.0, "Rank C", "gear->memorystrand;t3") {}
-            Search S3(0.0, "Rank D, high strands, High", "gear->memorystrand;anyhigh") {}
-            Search S3(0.0, "Rank D", "gear->memorystrand;any") {}
-
-            QuickUI(0, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]);
-            QuickUI(1, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]);
-            QuickUI(2, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]);
-            QuickUI(3, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]);
-            QuickUI(4, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]);
-            QuickUI(5, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]);
-            QuickUI(6, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]);
-            QuickUI(7, "SH", ["Rarity", "MemoryStrands", "ItemLevel?", "DropLevel?", "Corrupted?"]);
-
-            BaseTypeMatrix("MemoryStrandedItems", "1.0", "Default", true, [], [[S0], [S1], [S2]]);
-        }
-
-        Section("High Level Crafting Bases", "CraftingUnlockObject.webp") {
-            Description("High level, specific crafting bases are in high demand early in the league and can be useful in SSF environments. This section handles non-influenced versions of these items.");
-
-            Title("Control IF and HOW a tier is shown");
-
-            Function RarityCraftBox ($s, $text) { QuickUI($s, "SD", ["ItemLevel?", "Rarity", "Quality?", "AreaLevel?", "BaseDefencePercentile?", "AllGearClasses?"], $text); }
-
-            DeepSearch T1(4.0, "86 normal crafting bases T1", "crafting->generalgear;t1_86") { ItemLevel 86; Rarity Normal; BaseType "Steel Ring"; }
-            DeepSearch T1(4.0, "85 normal crafting bases T1", "crafting->generalgear;t1_85") { ItemLevel 84; Rarity Normal; BaseType "Steel Ring"; }
-            DeepSearch T1(4.0, "84 normal crafting bases T1", "crafting->generalgear;t1_84") { ItemLevel 84; Rarity Normal; BaseType "Steel Ring"; }
-            DeepSearch T1(4.0, "83 normal crafting bases T1", "crafting->generalgear;t1_83") { ItemLevel 84; Rarity Normal; BaseType "Steel Ring"; }
-
-            DeepSearch T2(4.0, "86 normal crafting bases T2", "crafting->generalgear;t2_86") { ItemLevel 86; Rarity Normal; BaseType "Bone Helmet"; }
-            DeepSearch T2(4.0, "85 normal crafting bases T2", "crafting->generalgear;t2_85") { ItemLevel 84; Rarity Normal; BaseType "Bone Helmet"; }
-            DeepSearch T2(4.0, "84 normal crafting bases T2", "crafting->generalgear;t2_84") { ItemLevel 84; Rarity Normal; BaseType "Bone Helmet"; }
-            DeepSearch T2(4.0, "83 normal crafting bases T2", "crafting->generalgear;t2_83") { ItemLevel 84; Rarity Normal; BaseType "Bone Helmet"; }
-
-            DeepSearch T3(4.0, "86 normal crafting bases T3", "crafting->generalgear;t3_86") { ItemLevel 86; Rarity Normal; BaseType "Lion Pelt"; }
-            DeepSearch T3(4.0, "85 normal crafting bases T3", "crafting->generalgear;t3_85") { ItemLevel 84; Rarity Normal; BaseType "Lion Pelt"; }
-            DeepSearch T3(4.0, "84 normal crafting bases T3", "crafting->generalgear;t3_84") { ItemLevel 84; Rarity Normal; BaseType "Lion Pelt"; }
-            DeepSearch T3(4.0, "83 normal crafting bases T3", "crafting->generalgear;t3_83") { ItemLevel 84; Rarity Normal; BaseType "Lion Pelt"; }
-
-            Section("Enable&Disable Tiers") {
-                Warning("Itemlevel matters a LOT. Crafting bases are grouped by level. Example: Any Gloves will be part of and ONLY of the level 85 rules.");
-                Title("LEVEL 86: Body Armours, Boots, Shields, Bows, Belts, Quivers");
-                RarityCraftBox(T1:0, "Rank A - ILVL86+");
-                RarityCraftBox(T2:0, "Rank B - ILVL86+");
-                RarityCraftBox(T3:0, "Rank C - ILVL86+");
-
-                Title("LEVEL 85: Amulets, Gloves, Helmets");
-                RarityCraftBox(T1:1, "Rank A - ILVL85+");
-                RarityCraftBox(T2:1, "Rank B - ILVL85+");
-                RarityCraftBox(T3:1, "Rank C - ILVL85+");
-
-                Title("LEVEL 84: Caster Weapons & Rings");
-                RarityCraftBox(T1:2, "Rank A - ILVL84+");
-                RarityCraftBox(T2:2, "Rank B - ILVL84+");
-                RarityCraftBox(T3:2, "Rank C - ILVL84+");
-
-                Title("LEVEL 83: All Attack Weapons");
-                RarityCraftBox(T1:3, "Rank A - ILVL83+");
-                RarityCraftBox(T2:3, "Rank B - ILVL83+");
-                RarityCraftBox(T3:3, "Rank C - ILVL83+");
-            }
-
-            Title("Control WHAT items are in what tier:");
-            BaseTypeMatrix("EgHighLevelCraftingBases", "1.0", "LevelSplit1", true, [], [[T1:0, T1:1, T1:2, T1:3], [T2:0, T2:1, T2:2, T2:3], [T3:0, T3:1, T3:2, T3:3]]);
-        }
-
-        Section("Fractured Items", "FracturingOrb") {
-            Description("Some item classes like 'Jewels' are completely covered through the class-based filtering below and don't need representing through the matrix.");
-            Search S0(0.1, "Fractured items, tier 1", "exotic->fractured;fractt1") {}
-            Search S1(0.1, "Fractured items, tier 2", "exotic->fractured;fractt2") {}
-            Search S2(0.1, "Fractured items, tier 3", "exotic->fractured;fractt3") {}
-            QuickUI(S0, "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?", "Quality?"], "Rank A");
-            QuickUI(S1, "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?", "Quality?"], "Rank B");
-            QuickUI(S2, "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?", "Quality?"], "Rank C");
-            QuickUI([0.0, "Fractured items, others", "exotic->fractured;fractothers"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?", "Quality?"], "Rank D/Untiered");
-            BaseTypeMatrix("FracturedBases", "1.0", "Default", true, ["Life Flasks", "Mana Flasks", "Utility Flasks", "Jewels", "Abyss Jewels"], [[S0], [S1], [S2]]);
         }
 
         Section ("Influenced Items", "Voidorb") {
@@ -1318,28 +1325,6 @@ Chapter() {
             }
         }
 
-        Section("Veiled Items", "VeiledChaosOrb") {
-            Function VeilModTierList($s, $shd = "SHD", $text) { QuickUI($s, $shd, [], $text, ["Gear", "O"]); }
-
-            Search S0(0.0, "Rank A - Veiled", "rare->exotic->veiled;t1") {}
-            Search S1(0.0, "Rank B - Veiled", "rare->exotic->veiled;t2") {}
-            Search S2(0.0, "Rank C - Veiled", "rare->exotic->veiled;t3") {}
-            Search S3(0.0, "Rank D - Veiled", "rare->exotic->veiled;t4") {}
-            Search S4(0.0, "Other Veiled Gear", "rare->exotic->veiled;any") {}
-
-            QuickUI(S0, "SH");
-            QuickUI(S1, "SH");
-            QuickUI(S2, "SH");
-            QuickUI(S3, "SH");
-            QuickUI(S4, "SH");
-
-            BaseTypeMatrix("VeiledItems", "1.0", "Default", true, [], [[S0], [S1], [S2], [S3]]);
-
-            // new tiers
-            //            Conditional("?VeiledModsNewTiers") { Show; Identified True; SetFontSize 45; SetBorderColor 0 240 190 240; PlayEffect White Temp; MinimapIcon 2 White Hexagon; HasExplicitMod "Veil"; }
-            //            ElementAdder_Tier("?VeiledModsNewTiers", "VeilModTierList");
-        }
-
         Section("Linked Items", "Fusing") {
             QuickUI([0.0, "Top Tier 6 Links", "6l;hightier"], "SH", ["Mirrored", "Corrupted", "ItemLevel", "Rarity?"], "6-Links: Best", ["Gear", "SO"]);
             QuickUI([0.0, "6 links (height 4)", "6l;others"], "DS", ["Corrupted"], "6-Links: Others");
@@ -1353,11 +1338,13 @@ Chapter() {
             QuickUI([0.0, "Exotic Outlier: ID-Tier", "exoticbases;exoticstiered"], "SH", ["UnidentifiedItemTier", "Rarity?", "ItemLevel?"], "Unid.Tier 5 Exotics");
             QuickUI([0.0, "Exotic Outlier: Stranded", "exoticbases;exoticsmemory"], "SH", ["MemoryStrands", "Rarity?", "ItemLevel?"], "Stranded Exotics");
             QuickUI([0.0, "Exotic Outlier: Fractured", "exoticbases;exoticsfract"], "SH", ["Rarity?", "ItemLevel?"], "Fractured exotics");
+            QuickUI([0.0, "Fractured items, classes", "exotic->fractured;fractspecial"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?"], "Fractured Exotic Classes");
 
-            QuickUI([0.0, "Mirage Stygian", "exoticbases;stygianmirage"], "SH", []);
-            QuickUI([0.0, "Stygian Vise, High ItemLevel", "exoticbases;stygian86"], "SH", ["ItemLevel"]);
+            Description("Combos: fractured, unid-tiered or memory-stranded items that also carry a special (delve/veiled) mod");
+            // keeps the old "fracturedveiled" rule name: the new rule merges the fractured veiled + fractured delve rules
+            QuickUI([0.0, "Betrayal Veiled Fractured Mods", "exotic->fractured;exoticmodfracture"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?", "Mods?"], "Fractured + Delve/Veiled mods");
             QuickUI([0.0, "Unid Tier and Veiled Mod", "gear->tiered;strandedveiled"], "SH", ["UnidentifiedItemTier", "AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?"]);
-            QuickUI([0.0, "Unid Tier and Fractured Mod", "gear->tiered;strandedfractured"], "SH", ["UnidentifiedItemTier", "AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?"]);
+            QuickUI([0.0, "Memory Strands and Veiled Mod", "gear->memorystrand;strandedveiled"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?", "Identified?"]);
             Description("Occasionally may be used by NeverSink to add a highly important item in a developing meta. Usually unused");
             QuickUI([0.0, "Apex Tier Bases ilvl 84", "exoticbases;ecotinkbases84"], "SH", ["ItemLevel"], "Economy Meta Bases: 84", []);
             QuickUI([0.0, "Apex Tier Bases", "exoticbases;ecotinkbases"], "SH", ["ItemLevel"], "Economy Meta Bases", []);
@@ -1434,18 +1421,8 @@ Chapter() {
 
                 Description("30% Quality items can sometimes be dropped by conversion rares or in heist encounters");
 
-                Function VeilMods($s, $shd = "SHD", $text) { QuickUI($s, $shd, ["AllGearClasses?", "DropLevel?", "ItemLevel?", "Mods?"], $text); }
-                Description("Items that have a fractured and veiled mod. It is NOT guaranteed that the veiled mod is the fractured one");
-                VeilMods([0.0, "Betrayal Veiled Fractured Mods", "exoticmods;fracturedveiled"], "SH", "Fractured+Veiled Items");
-                QuickUI([0.0, "Fractured items, classes", "exotic->fractured;fractspecial"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist", "ItemLevel?", "DropLevel?", "Identified?"], "Fractured Exotic Classes");
-
-                QuickUI([0.0, "Memory Strands and Veiled Mod", "gear->memorystrand;strandedveiled"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?", "Identified?"]);
-                QuickUI([0.0, "Memory Strands and Fractured Mod", "gear->memorystrand;strandedfractured"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?", "Identified?"]);
-
                 Description("Necropolis items with Necropolis-Exclusive mods are highlighted using this rule");
                 QuickUI([0.0, "Identified Mods: Necropolis", "exoticmods;necropoliscraft"], "SH", []);
-
-                QuickUI([0.0, "Incursion Fractured items", "exoticmods;fracturedincursion"], "SH", ["AllGearClasses", "ItemLevel", "Rarity"]);
             }
         }
     }
@@ -2184,23 +2161,7 @@ Chapter() {
 
         Title("Exotic Identified Mods");
 
-        Section("Identified Mods: Incursion", "IncursionHelmet") {
-            Function IncursionModUI($s, $title) { QuickUI($s, "SD", ["AllGearClasses", "Mods", "ItemLevel?", "DropLevel?", "Rarity"], $title); }
-            IncursionModUI([0.0, "Incursion Boots Mods", "exoticmods;incursionspeedtraps"], "Boots Mods");
-            IncursionModUI([0.0, "Incursion Body Mods", "exoticmods;incursionlifechest"], "Body Mods");
-            IncursionModUI([0.0, "Incursion Caster Mods", "exoticmods;incursioncaster"], "Caster Weapon&Shields");
-            IncursionModUI([0.0, "Incursion Summoner Mods", "exoticmods;incursionminion"], "Summoner Weapon");
-            IncursionModUI([0.0, "Incursion Weapon Mods A", "exoticmods;incursionelemental"], "Elemental Weapon");
-            IncursionModUI([0.0, "Incursion Weapon Mods B", "exoticmods;incursionattack"], "Attack Weapon");
-            IncursionModUI([0.0, "Incursion Ring Mods", "exoticmods;incursionjwlry"], "Jewellery Mods");
-            IncursionModUI([0.0, "Incursion Glove Mods", "exoticmods;incursionglovehelm"], "Glove&Helmets");
-            IncursionModUI([0.0, "Incursion Magic Mods", "exoticmods;incursionmagic"], "Magic Mods (Incursion)");
-            IncursionModUI([0.0, "Incursion Mod Item rare", "exoticmods;incursionrandom"], "Other Rare Incursion Items");
-        }
-
         Section("Identified Mods: Delve", "DelveResonator") {
-            DeepSearch S2(0.0, "Fractured Delve Mods", "exoticmods;delvefractured") { }
-            QuickUI(S2, "SD", ["Mods", "Rarity", "AllGearClasses"], null, ["Gear", "SAO"]);
             QuickUI([0.0, "Delve mods T1", "exoticmods;delve"], "SD", ["Mods", "Rarity", "AllGearClasses"], null, ["Gear", "ASO"]);
             QuickUI([0.0, "Delve mods T2", "exoticmods;crafting"], "SD", ["Mods", "Rarity", "AllGearClasses"], null, ["Gear", "OAS"]);
         }
