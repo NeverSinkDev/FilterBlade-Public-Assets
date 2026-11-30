@@ -1172,12 +1172,12 @@ Chapter() {
             }
 
             Section("Fated Items (Optional Highlight)", "Silver Coin") {
-                QuickUI([1.0, "Fated RankA Rings+Amulets", "rr->amuring;t1f"], "SD", ["ItemLevel"], "Jewellery Fated T1");
-                QuickUI([1.0, "Fated RankB Rings+Amulets", "rr->amuring;t2f"], "SD", ["ItemLevel"], "Jewellery Fated T2");
-                QuickUI([1.0, "Fated RankA Belts", "rr->belts;t1f"], "SD", ["ItemLevel"], "Belts Fated T1");
-                QuickUI([1.0, "Fated RankB Belts", "rr->belts;t2f"], "SD", ["ItemLevel"], "Belts Fated T2");
-                QuickUI([1.0, "Fated Rank A Gear", "rr;t1f"], "SD", ["ItemLevel"], "Fated Gear T1");
-                QuickUI([1.0, "Fated Rank B Gear", "rr;t2f"], "SD", ["ItemLevel"], "Fated Gear T2");
+                QuickUI([1.0, "Fated RankA Rings+Amulets", "rr->amuring;t1f"], "SD", ["ItemLevel"], "Jewellery Fated Rank 1");
+                QuickUI([1.0, "Fated RankB Rings+Amulets", "rr->amuring;t2f"], "SD", ["ItemLevel"], "Jewellery Fated Rank 2");
+                QuickUI([1.0, "Fated RankA Belts", "rr->belts;t1f"], "SD", ["ItemLevel"], "Belts Fated Rank 1");
+                QuickUI([1.0, "Fated RankB Belts", "rr->belts;t2f"], "SD", ["ItemLevel"], "Belts Fated Rank 2");
+                QuickUI([1.0, "Fated Rank A Gear", "rr;t1f"], "SD", ["ItemLevel"], "Fated Gear Rank 1");
+                QuickUI([1.0, "Fated Rank B Gear", "rr;t2f"], "SD", ["ItemLevel"], "Fated Gear Rank 2");
             }
 
             Section("High Level Crafting Bases", "CraftingUnlockObject.webp") {
