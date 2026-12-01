@@ -276,7 +276,7 @@ Chapter(){
 
                 TierListToolBar("Tattoo");
 
-                Description("Tattoos are rewards from the trials - these are applied to your skill tree and replace stat-granting nodes with other effects!");
+                Description("Tattoos are mainly rewards from the Kingsmarch Karui shipments - these are applied to your skill tree and replace stat-granting nodes with other effects!");
                 TattooFunc([0.0, "Tattoos Tier 1", "currency->trial->tattoo;t1"], "SH", "S Tier");
                 TattooFunc([0.0, "Tattoos Tier 2", "currency->trial->tattoo;t2"], "SH", "A Tier");
                 TattooFunc([0.0, "Tattoos Tier 3", "currency->trial->tattoo;t3"], "SH", "B Tier");
