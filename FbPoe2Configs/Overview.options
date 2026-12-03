@@ -8,7 +8,7 @@
 // Meaning, TierTagSearches always show a certain rule and its current state, while Item Searches realistically show how the item is handled and can change rules if the original one changes.
 // =============================================================================================================
 
-StyleSection("COMMON CURRENCIES", "Basic supplies used to perform common operations. They're not worth much, but are important nonetheless. People frequently hide them or buy them in bulk.<hr> Hover over the scroll above for more information! ( recommended for new players )") {
+StyleSection("COMMON CURRENCIES", "Basic supplies used to perform common operations. They're not worth much, but are important nonetheless. People frequently hide them or buy them in bulk.") {
     Search S0("skip", "High Tier Supplies") { BaseType == "Orb of Transmutation"; StackSize 1; AreaLevel 70; }
     Search S0("skip", "Low Tier Supplies") { BaseType == "Orb of Augmentation"; StackSize 1; AreaLevel 70; }
     Search S0("skip", "Wisdom Scrolls") { BaseType == "Scroll of Wisdom"; StackSize 1; AreaLevel 70; }
