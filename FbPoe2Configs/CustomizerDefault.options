@@ -1271,7 +1271,7 @@ Section("Campaign Gear", "Shabby_Hood_inventory_icon") {
 Chapter() {
 	SectionTitle("Miscellaneous");
 
-Section("Misc.", "GoldenKey") {
+Section("Misc.", "Coffer Relic") {
     //    SectionTitle("Misc.");
 
     Section("Add additional Show/Hide rules", "Firefly") {
@@ -1336,7 +1336,7 @@ Section("Misc.", "GoldenKey") {
         }
     }
 
-    Section("Unique Special Cases") {
+    Section("Unique Special Cases", "Emerald Ring") {
         Description("Expedition has a secret recipe that allows converting 60 unique rings into a valuable unique armor: 'Loreweave'. This keeps rings shown.");
         QuickUI([0.0, "Loreweave Rings", "uniques;loreweaverecipe"], "SD");
         QuickUI([0.0, "Unique Exception: Sekhema Ring", "uniques;sekhemaring"], "SH");
@@ -1346,7 +1346,7 @@ Section("Misc.", "GoldenKey") {
         QuickUI([0.0, "uniques with a corrupted vaal mod", "uniques;vaalmodunique"], "SH", []);
     }
 
-    Section("Relics") {
+    Section("Relics", "Coffer Relic") {
         // generated via manualUtil_GenerateOptFileTierListCode(); util function!
         Function RelicsFunc($s, $shd = "SHD", $text) { QuickUI($s, $shd, [], $text, ["C:Relics", "O"]); }
         TierListToolBar();
