@@ -437,6 +437,12 @@
       "group": "Power-Users"
     },
     {
+      "question": "What are Decorators?",
+      "answer": "They are rules in the filter that don't end the processing for an item and determine if its shown or hidden. Instead, they just add colors, sounds, etc. and then continue searching the filter until it finds a non-Decorator rule.<br><br>If a (or multiple) decorator and the final rule edit the same thing, e.g. the sound, then the value of the last rule (i.e. the one with the lowest prio, usually the non-Decorator rule if it does edit the sound) takes effect.<br><br>This means you can e.g. have a decorator to add a red border to all corrupted items, as long as the 'normal' rules below don't set a border color of their own.",
+      "tags": "continue",
+      "group": "Power-Users"
+    },
+    {
       "question": "Why can't I hide items in Ruthless filters?",
       "answer": "GGG does not allow hiding items in Ruthless filters. The 'Hide' command is replaced by a 'Minimize' command and we can't do anything about it.",
       "tags": "how can i hide disable toggle remove",
