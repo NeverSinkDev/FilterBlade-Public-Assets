@@ -1615,7 +1615,7 @@ Chapter() {
             Search CS0("skip", "skip", "jewels->clustereco;n12_i84_t1") { }
             Function ClusterJewelFunc ($s, $shd = "SHD", $title)
             {
-                QuickUI($s, $shd, ["Rarity?", "ClusterJewels", "ItemLevel?", "AreaLevel?", "CorruptedMods", "EnchantmentPassiveNum", "Identified?", "Corrupted?"], $title, ["ClusterJewelEnchantments", "S", "EnchantmentPassiveNode"]);
+                QuickUI($s, $shd, ["Rarity?", "ClusterJewels", "ItemLevel?", "AreaLevel?", "CorruptedMods", "EnchantmentPassiveNum", "Identified?", "Corrupted?"], $title, ["ClusterJewelEnchantments", "OS", "EnchantmentPassiveNode"]);
             }
 
             Conditional("?CClusterJewelEnchantRule", [0]) { Show; SetBorderColor 0 240 190 240; SetFontSize 40; Class "Jewels"; AnyEnchantment True; BaseType "Small Cluster Jewel" "Medium Cluster Jewel" "Large Cluster Jewel"; MinimapIcon 2 White Hexagon; PlayEffect White Temp; }
