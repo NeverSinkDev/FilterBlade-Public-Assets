@@ -1342,7 +1342,7 @@ Chapter() {
 
             Description("Combos: fractured, unid-tiered or memory-stranded items that also carry a special (delve/veiled) mod");
             // keeps the old "fracturedveiled" rule name: the new rule merges the fractured veiled + fractured delve rules
-            QuickUI([0.0, "Betrayal Veiled Fractured Mods", "exotic->fractured;exoticmodfracture"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?", "Mods?"], "Fractured + Delve/Veiled mods");
+            QuickUI([0.0, "Betrayal Veiled Fractured Mods", "exotic->fractured;exoticmodfracture"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?", "Mods?"], "Fractured + Delve/Veiled mods", ["Gear", "SOA"]);
             QuickUI([0.0, "Unid Tier and Veiled Mod", "gear->tiered;strandedveiled"], "SH", ["UnidentifiedItemTier", "AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?"]);
             QuickUI([0.0, "Memory Strands and Veiled Mod", "gear->memorystrand;strandedveiled"], "SH", ["AllGearClassesPlusFlaskJewelMapHeist?", "ItemLevel?", "DropLevel?", "Identified?"]);
             Description("Occasionally may be used by NeverSink to add a highly important item in a developing meta. Usually unused");
