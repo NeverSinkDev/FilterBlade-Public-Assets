@@ -1117,13 +1117,13 @@ Section("Campaign Gear", "Shabby_Hood_inventory_icon") {
 
         Function ItemProgUI($s) { QuickUI($s, "", ["Rarity", "AreaLevel?", "Corrupted?", "Progression", "Quality?"], "Item Progression Editor"); }
 
-        Conditional("?LvlItemProgression1", ["c21.leveling.rares.armors"], "notSimpleBuilder") { Show; Rarity Normal Magic; SetBorderColor 200 0 0; SetFontSize 38; }
+        Conditional("?LvlItemProgression1", ["c20.leveling.salvagable.all"], "notSimpleBuilder") { Show; Rarity Normal Magic; SetBorderColor 200 0 0; SetFontSize 38; }
         ItemProgUI("?LvlItemProgression1");
 
-        Conditional("?LvlItemProgression2", ["c21.leveling.rares.armors"], "notSimpleBuilder") { Show; Rarity Normal Magic; SetBorderColor 200 0 0; SetFontSize 38; }
+        Conditional("?LvlItemProgression2", ["c20.leveling.salvagable.all"], "notSimpleBuilder") { Show; Rarity Normal Magic; SetBorderColor 200 0 0; SetFontSize 38; }
         ItemProgUI("?LvlItemProgression2");
 
-        Conditional("?LvlItemProgression3", ["c21.leveling.rares.armors"], "notSimpleBuilder") { Show; Rarity Normal Magic; SetBorderColor 200 0 0; SetFontSize 38; }
+        Conditional("?LvlItemProgression3", ["c20.leveling.salvagable.all"], "notSimpleBuilder") { Show; Rarity Normal Magic; SetBorderColor 200 0 0; SetFontSize 38; }
         ItemProgUI("?LvlItemProgression3");
     }
 
