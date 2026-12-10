@@ -952,9 +952,9 @@ Chapter()
                 Search SockT1(1.0, "Oversocketed Tier 1a", "exotic->exceptional;oversockt1s2") { }
                 Search SockT1(1.0, "Oversocketed Tier 1b", "exotic->exceptional;oversockt1s3") { }
 
-                QuickUI([0.0, "Chancing Overquality", "exotic->exceptional;chancingoverqual"], "SH", ["Quality"], "Chance Bases: Overquality", ["rarityItems", "SO"]);
+                QuickUI([0.0, "Chancing Overquality", "exotic->exceptional;chancingoverqual"], "SH", ["Quality"], "Chance Bases: Overquality", ["allInclDisabled", "SO"]);
 
-                QuickUI(Chancing, "SD", [], "Chance Bases: Oversocket", ["rarityItems", "SO"]);
+                QuickUI(Chancing, "SD", [], "Chance Bases: Oversocket", ["allInclDisabled", "SO"]);
 
                 Description("Items with exceptional amount of quality or sockets and potentially very valuable bases are highlighted by these rules");
                 QuickUI(SockT1, "SD", ["ItemLevel"], "Value-bases: Oversocket", ["gearInclDisabled", "SO"]);
