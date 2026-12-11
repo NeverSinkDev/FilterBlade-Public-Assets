@@ -145,6 +145,13 @@ Chapter(){
             Conditional("?EssencesNewTiersHidden") { }
             ElementAdder_Tier("?EssencesNewTiersHidden", null, true, "B:Essence of ;C:Stackable Currency", "OH");
         }
+
+        Section("Verisium", "RefinedVerisium.webp") {
+            QuickUI([0.0, "Verisium, massive stack", "verisium;massive"], "SH", ["StackSizeBig"]);
+            QuickUI([0.0, "Verisium, huge stack", "verisium;huge"], "SH", ["StackSizeBig"]);
+            QuickUI([0.0, "Verisium, large stack", "verisium;large"], "SH", ["StackSizeMid"]);
+            QuickUI([0.0, "Verisium", "verisium;any"], "SH", ["StackSizeMid"]);
+        }
     }
 
     Section("Socketables", "Iron_Rune_inventory_icon", "E") {
@@ -184,7 +191,7 @@ Chapter(){
             LineageGemsFunc([0.0, "Gems, Lineage, Tier A", "gems->lineage;a"], "SH", "A Tier");
             LineageGemsFunc([0.0, "Gems, Lineage, Tier B", "gems->lineage;b"], "SH", "B Tier");
             LineageGemsFunc([0.0, "Gems, Lineage, Tier C", "gems->lineage;c"], "SH", "C Tier");
-            // LineageGemsFunc([0.0, "Gems, Lineage, Tier D", "gems->lineage;d"], "SH", "D Tier");
+            LineageGemsFunc([0.0, "Gems, Lineage, Tier D", "gems->lineage;d"], "SH", "D Tier");
             // LineageGemsFunc([0.0, "Gems, Lineage, Tier E", "gems->lineage;e"], "SH", "E Tier");
 
             // new tiers
@@ -230,6 +237,26 @@ Chapter(){
             QuickUI([0.0, "Gems, Support, Endgame Early", "gems->uncut;supportearlymaps"], "SH", ["AreaLevel", "ItemLevel"], "Support Gems in lower maps");
         }
 
+        Section("Special Gems") {
+            // generated via manualUtil_GenerateOptFileTierListCode(); util function!
+            Function SpecialGemsFunc($s, $shd = "SHD", $text) { QuickUI($s, $shd, [], $text, ["Gems", "O"]); }
+            TierListToolBar();
+
+            SpecialGemsFunc([0.0, "Special Gems S Tier", "gems->special;s"], "SH", "S Tier");
+            SpecialGemsFunc([0.0, "Special Gems A Tier", "gems->special;a"], "SH", "A Tier");
+            SpecialGemsFunc([0.0, "Special Gems B Tier", "gems->special;b"], "SH", "B Tier");
+            SpecialGemsFunc([0.0, "Special Gems C Tier", "gems->special;c"], "SH", "C Tier");
+            SpecialGemsFunc([0.0, "Special Gems D Tier", "gems->special;d"], "SH", "D Tier");
+
+            // new tiers
+            Conditional("?SpecialGemsNewTier") { }
+            ElementAdder_Tier("?SpecialGemsNewTier", "SpecialGemsFunc");
+
+            // hide tier
+            Conditional("?SpecialGemsNewTiersHidden") { }
+            ElementAdder_Tier("?SpecialGemsNewTiersHidden", null, true, "Gems", "OH");
+        }
+
         Section("CAMPAIGN: Gems")
         {
             QuickUI([0.0, "Gems, Spirit, Campaign ", "gems->uncut;spiritcampaign"], "SH", ["AreaLevel", "ItemLevel"], "Spirit");
@@ -265,48 +292,29 @@ Chapter(){
         ElementAdder_Tier("?UniquesNewTiersHidden", null, true, "GearPlusFlasks", "OH");
     }
 
-    Section("Current league: Return of the Ancients", "VoicesPoE2") {
+    Section("Current League: Conquerors of Wraeclast", "VermilionGold") {
 
-        Description("Most of the new currencies, omens and augments have been added to the 'general' tierlists, however with these, we know so little, I've put into their own list. Will be updated once we have data");
-        Section("Wombgifts, Ward-Gems, Undiscovered Items") {
+        Section("New & Undiscovered Items") {
             // generated via manualUtil_GenerateOptFileTierListCode(); util function!
             Function XenoFunc($s, $shd = "SHD", $text) { QuickUI($s, $shd, [], $text, ["G:xeno", "O"]); }
             TierListToolBar();
 
-            XenoFunc([0.0, "New items, S Tier", "xenotiering;s"], "SH", "S Tier");
-            XenoFunc([0.0, "New items, A Tier", "xenotiering;a"], "SH", "A Tier");
-            XenoFunc([0.0, "New items, B Tier", "xenotiering;b"], "SH", "B Tier");
-            XenoFunc([0.0, "New items, C Tier", "xenotiering;c"], "SH", "C Tier");
-            XenoFunc([0.0, "New items, D Tier", "xenotiering;d"], "SH", "D Tier");
-            XenoFunc([0.0, "New items, E Tier", "xenotiering;e"], "SH", "E Tier");
+            XenoFunc([1.0, "New items, S Tier", "xenotiering;s"], "SH", "S Tier");
+            XenoFunc([1.0, "New items, A Tier", "xenotiering;a"], "SH", "A Tier");
+            XenoFunc([1.0, "New items, B Tier", "xenotiering;b"], "SH", "B Tier");
+            XenoFunc([1.0, "New items, C Tier", "xenotiering;c"], "SH", "C Tier");
+            XenoFunc([1.0, "New items, D Tier", "xenotiering;d"], "SH", "D Tier");
+            XenoFunc([1.0, "New items, E Tier", "xenotiering;e"], "SH", "E Tier");
 
             // new tiers
-            Conditional("?XenoNewTier") { }
-            ElementAdder_Tier("?XenoNewTier", "XenoFunc");
+            Conditional("?XenoV1NewTier") { }
+            ElementAdder_Tier("?XenoV1NewTier", "XenoFunc");
 
             // hide tier
-            Conditional("?XenoNewTiersHidden") { }
-            ElementAdder_Tier("?XenoNewTiersHidden", null, true, "G:xeno", "OH");
+            Conditional("?XenoV1NewTiersHidden") { }
+            ElementAdder_Tier("?XenoV1NewTiersHidden", null, true, "G:xeno", "OH");
         }
 
-        Section("Verisium") {
-            QuickUI([0.0, "Verisium, massive stack", "verisium;massive"], "SH", ["StackSizeBig"]);
-            QuickUI([0.0, "Verisium, huge stack", "verisium;huge"], "SH", ["StackSizeBig"]);
-            QuickUI([0.0, "Verisium, large stack", "verisium;large"], "SH", ["StackSizeMid"]);
-            QuickUI([0.0, "Verisium", "verisium;any"], "SH", ["StackSizeMid"]);
-        }
-
-        Section ("Breach Crafting")
-        {
-            QuickUI([0.0, "Pseudo crafts 1", "exoticbases;pseudocrafts1"], "SH", ["ItemLevel"], null, ["Gear", "OS"]);
-            QuickUI([0.0, "Pseudo crafts 2", "exoticbases;pseudocrafts2"], "SH", ["ItemLevel"], null, ["Gear", "OS"]);
-        }
-
-        Section ("Misc. Rules (safeguards, just in case)")
-        {
-            Description("These augments likely don't drop, but we have a safety rule just in case.");
-            QuickUI([0.0, "Unique-Extracted Augments", "legacytemp;any"], "SH", []);
-        }
 
     }
 
@@ -540,7 +548,7 @@ Chapter()
             QuickUI([0.0, "Campaign Salvable (Quality, flasks)", "leveling->salvagable;qualityflask"], "SH", ["Quality", "ItemLevel?"], "Salvages into: 1 Glassblower");
 
             QuickUI([0.0, "Campaign Salvable (Sockets, small 1)", "leveling->salvagable;socketssmall1"], "SH", ["Sockets?", "ItemLevel?", "Width?", "Height?", "Rarity?"], "Small Item: Artificer Shards (2x2)");
-            QuickUI([0.0, "Campaign Salvable (Sockets, small 2)", "leveling->salvagable;socketssmall2"], "SH", ["Sockets?", "ItemLevel?", "Width?", "Height?", "Rarity?"], "Small Item: Artificer Shards (1x4");
+            QuickUI([0.0, "Campaign Salvable (Sockets, small 2)", "leveling->salvagable;socketssmall2"], "SH", ["Sockets?", "ItemLevel?", "Width?", "Height?", "Rarity?"], "Small Item: Artificer Shards (1x4)");
             QuickUI([0.0, "Campaign Salvable (Sockets, large 1)", "leveling->salvagable;socketsothers"], "SH", ["Sockets?", "ItemLevel?", "Width?", "Height?", "Rarity?"], "Large Item: Artificer Shards");
         }
     }
@@ -590,7 +598,7 @@ Chapter()
             Section("Highlight rares by Defence Type", "Firefly") {
                 Description("Highlight gear by their type, like Evasion or Evasion-EnergyShield items.");
 
-                Conditional("?CRareShowItemTypes", ["c3.exotic.state.hightier", "c4.gear.salvagable", "c6.rare.t1.all", "c6.rare.t2.all", "c6.rare.t3.all", "c6.rare.t4.all", "c6.rare.t5.all"], null, 4180) { Show; SetBorderColor 200 0 0; SetFontSize 40; SetBackgroundColor 60 0 0; ItemLevel >= 65; Rarity Rare; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields" "Foci"; }
+                Conditional("?CRareShowItemTypes", ["c3.exotic.state.hightier", "c4.gear.salvagable", "c6.rare.t1.all", "c6.rare.t2.all", "c6.rare.t3.all", "c6.rare.t4.all", "c6.rare.t5.all"], null, 4180) { Show; SetBorderColor 200 0 0; SetFontSize 40; SetBackgroundColor 60 0 0; ItemLevel >= 65; Rarity Rare; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Tower Shields" "Crest Shields" "Targes" "Bucklers" "Foci"; }
 
                 Function CondShowType ($s, $shd = "SD", $title)
                 {
@@ -624,7 +632,7 @@ Chapter()
             }
 
             Section("Hide rares by Defence Type", "Annulment") {
-                Conditional("?CRareHideItemTypes", ["c3.exotic.state.hightier", "c4.gear.salvagable", "c6.rare.t1.all", "c6.rare.t2.all", "c6.rare.t3.all", "c6.rare.t4.all", "c6.rare.t5.all"], null, 4050) { Hide; ItemLevel >= 65; Rarity Rare; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields" "Foci"; }
+                Conditional("?CRareHideItemTypes", ["c3.exotic.state.hightier", "c4.gear.salvagable", "c6.rare.t1.all", "c6.rare.t2.all", "c6.rare.t3.all", "c6.rare.t4.all", "c6.rare.t5.all"], null, 4050) { Hide; ItemLevel >= 65; Rarity Rare; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Tower Shields" "Crest Shields" "Targes" "Bucklers" "Foci"; }
 
                 Function CondHideType ($s, $shd = "HD", $title)
                 {
@@ -706,15 +714,18 @@ Chapter()
 
             Section("RARES: TIER 2+", "crimsonamulet.webp") {
                 Description("Rank A");
-                QuickUI(RareT4RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 4-5, Rank A");
+                QuickUI(RareT5RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 5, Rank A");
+                QuickUI(RareT4RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 4, Rank A");
                 QuickUI(RareT3RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 QuickUI(RareT2RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 Description("Rank B");
-                QuickUI(RareT4RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 4-5, Rank B");
+                QuickUI(RareT5RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 5, Rank B");
+                QuickUI(RareT4RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 4, Rank B");
                 QuickUI(RareT3RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 QuickUI(RareT2RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 Description("Rank C");
-                QuickUI(RareT4RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 4-5, Rank C");
+                QuickUI(RareT5RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 5, Rank C");
+                QuickUI(RareT4RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Rare, Tier 4, Rank C");
                 QuickUI(RareT3RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 QuickUI(RareT2RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 Description("Any rank high-tier item (only if not matched by rules above)");
@@ -724,15 +735,18 @@ Chapter()
 
             Section("MAGICS: Tier 2+", "belt09.webp") {
                 Description("Rank A");
-                QuickUI(MagicT4RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 4-5, Rank A");
+                QuickUI(MagicT5RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 5, Rank A");
+                QuickUI(MagicT4RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 4, Rank A");
                 QuickUI(MagicT3RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 QuickUI(MagicT2RA, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 Description("Rank B");
-                QuickUI(MagicT4RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 4-5, Rank B");
+                QuickUI(MagicT5RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 5, Rank B");
+                QuickUI(MagicT4RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 4, Rank B");
                 QuickUI(MagicT3RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 QuickUI(MagicT2RB, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 Description("Rank C");
-                QuickUI(MagicT4RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 4-5, Rank C");
+                QuickUI(MagicT5RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 5, Rank C");
+                QuickUI(MagicT4RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"], "Jewellery, Magic, Tier 4, Rank C");
                 QuickUI(MagicT3RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 QuickUI(MagicT2RC, "SH", ["ItemLevel", "Rarity","UnidentifiedItemTier", "Corrupted?", "Identified?"]);
                 Description("Any rank high-tier item (only if not matched by rules above)");
@@ -770,6 +784,9 @@ Chapter()
             Search NRareT3(0.0, "Jewellery Rare Rank C", "rr->jewellery;t3") { }
             Search NRareT4(0.0, "Jewellery Rare Rank D", "rr->jewellery;t4") { }
 
+            Search RareT5RA(0.0, "Jewellery, Rare, Tier 5, Rank A", "ut->rare;j5a") { }
+            Search RareT5RB(0.0, "Jewellery, Rare, Tier 5, Rank B", "ut->rare;j5b") { }
+            Search RareT5RC(0.0, "Jewellery, Rare, Tier 5, Rank C", "ut->rare;j5c") { }
             Search RareT4RA(0.0, "Jewellery, Rare, Tier 4, Rank A", "ut->rare;j4a") { }
             Search RareT3RA(0.0, "Jewellery, Rare, Tier 3, Rank A", "ut->rare;j3a") { }
             Search RareT2RA(0.0, "Jewellery, Rare, Tier 2, Rank A", "ut->rare;j2a") { }
@@ -779,6 +796,10 @@ Chapter()
             Search RareT4RC(0.0, "Jewellery, Rare, Tier 4, Rank C", "ut->rare;j4c") { }
             Search RareT3RC(0.0, "Jewellery, Rare, Tier 3, Rank C", "ut->rare;j3c") { }
             Search RareT2RC(0.0, "Jewellery, Rare, Tier 2, Rank C", "ut->rare;j2c") { }
+
+            Search MagicT5RA(0.0, "Jewellery, Magic, Tier 5, Rank A", "ut->magic;j5a") { }
+            Search MagicT5RB(0.0, "Jewellery, Magic, Tier 5, Rank B", "ut->magic;j5b") { }
+            Search MagicT5RC(0.0, "Jewellery, Magic, Tier 5, Rank C", "ut->magic;j5c") { }
             Search MagicT4RA(0.0, "Jewellery, Magic, Tier 4, Rank A", "ut->magic;j4a") { }
             Search MagicT3RA(0.0, "Jewellery, Magic, Tier 3, Rank A", "ut->magic;j3a") { }
             Search MagicT2RA(0.0, "Jewellery, Magic, Tier 2, Rank A", "ut->magic;j2a") { }
@@ -791,9 +812,9 @@ Chapter()
 
             Title("Control Tiering:");
             BaseTypeMatrix("MasterBtmJewellery", "1.0", "Default", false, [],
-                [[RareT4RA, RareT3RA, RareT2RA, MagicT4RA, MagicT3RA, MagicT2RA, EgNNT1Ideal, EgNNT1, EgNRareT1, NRareT1],
-                    [RareT4RB, RareT3RB, RareT2RB, MagicT4RB, MagicT3RB, MagicT2RB, EgNNT2Ideal, EgNNT2, EgNRareT2, NRareT2],
-                    [RareT4RC, RareT3RC, RareT2RC, MagicT4RC, MagicT3RC, MagicT2RC, EgNNT3Ideal, EgNNT3, EgNRareT3, NRareT3],
+                [[RareT5RA, RareT4RA, RareT3RA, RareT2RA, MagicT5RA, MagicT4RA, MagicT3RA, MagicT2RA, EgNNT1Ideal, EgNNT1, EgNRareT1, NRareT1],
+                    [RareT5RB, RareT4RB, RareT3RB, RareT2RB, MagicT5RB, MagicT4RB, MagicT3RB, MagicT2RB, EgNNT2Ideal, EgNNT2, EgNRareT2, NRareT2],
+                    [RareT5RC, RareT4RC, RareT3RC, RareT2RC, MagicT5RC, MagicT4RC, MagicT3RC, MagicT2RC, EgNNT3Ideal, EgNNT3, EgNRareT3, NRareT3],
                     [EgNNT4Ideal, EgNNT4, EgNRareT4, NRareT4]]
             );
         }
@@ -826,6 +847,9 @@ Chapter()
             Search C2OnLvl(0.0, "Endgame Crafting Tier 2, onLevel", "endgame->normalcraft->any;t2onlevel") { }
             Search C3OnLvl(0.0, "Endgame Crafting Tier 3, onLevel", "endgame->normalcraft->any;t3onlevel") { }
 
+            Search IdRareT5RA(0.0, "Gear, Rare, Tier 5, Rank A", "ut->rare;gear5a") { }
+            Search IdRareT5RB(0.0, "Gear, Rare, Tier 5, Rank B", "ut->rare;gear5b") { }
+            Search IdRareT5RC(0.0, "Gear, Rare, Tier 5, Rank C", "ut->rare;gear5c") { }
             Search IdRareT4RA(0.0, "Gear, Rare, Tier 4, Rank A", "ut->rare;gear4a") { }
             Search IdRareT3RA(0.0, "Gear, Rare, Tier 3, Rank A", "ut->rare;gear3a") { }
             Search IdRareT2RA(0.0, "Gear, Rare, Tier 2, Rank A", "ut->rare;gear2a") { }
@@ -836,6 +860,9 @@ Chapter()
             Search IdRareT3RC(0.0, "Gear, Rare, Tier 3, Rank C", "ut->rare;gear3c") { }
             Search IdRareT2RC(0.0, "Gear, Rare, Tier 2, Rank C", "ut->rare;gear2c") { }
 
+            Search IdMagicT5RA(0.0, "Gear, Magic, Tier 5, Rank A", "ut->magic;gear5a") { }
+            Search IdMagicT5RB(0.0, "Gear, Magic, Tier 5, Rank B", "ut->magic;gear5b") { }
+            Search IdMagicT5RC(0.0, "Gear, Magic, Tier 5, Rank C", "ut->magic;gear5c") { }
             Search IdMagicT4RA(0.0, "Gear, Magic, Tier 4, Rank A", "ut->magic;gear4a") { }
             Search IdMagicT3RA(0.0, "Gear, Magic, Tier 3, Rank A", "ut->magic;gear3a") { }
             Search IdMagicT2RA(0.0, "Gear, Magic, Tier 2, Rank A", "ut->magic;gear2a") { }
@@ -881,15 +908,18 @@ Chapter()
 
             Section("RARES: TIER 2+", "buckler09.webp") {
                 Description("Rank A");
-                QuickUI(IdRareT4RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 4-5, Rank A");
+                QuickUI(IdRareT5RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 5, Rank A");
+                QuickUI(IdRareT4RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 4, Rank A");
                 QuickUI(IdRareT3RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 QuickUI(IdRareT2RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 Description("Rank B");
-                QuickUI(IdRareT4RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 4-5, Rank B");
+                QuickUI(IdRareT5RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 5, Rank B");
+                QuickUI(IdRareT4RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 4, Rank B");
                 QuickUI(IdRareT3RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 QuickUI(IdRareT2RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 Description("Rank C");
-                QuickUI(IdRareT4RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 4-5, Rank C");
+                QuickUI(IdRareT5RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 5, Rank C");
+                QuickUI(IdRareT4RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Rare, Tier 4, Rank C");
                 QuickUI(IdRareT3RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 QuickUI(IdRareT2RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 Description("Any rank high-tier item (only if not matched by rules above)");
@@ -899,15 +929,18 @@ Chapter()
 
             Section("MAGICS: Tier 2+", "buckler09.webp") {
                 Description("Rank A");
-                QuickUI(IdMagicT4RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 4-5, Rank A");
+                QuickUI(IdMagicT5RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 5, Rank A");
+                QuickUI(IdMagicT4RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 4, Rank A");
                 QuickUI(IdMagicT3RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 QuickUI(IdMagicT2RA, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 Description("Rank B");
-                QuickUI(IdMagicT4RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 4-5, Rank B");
+                QuickUI(IdMagicT5RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 5, Rank B");
+                QuickUI(IdMagicT4RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 4, Rank B");
                 QuickUI(IdMagicT3RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 QuickUI(IdMagicT2RB, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 Description("Rank C");
-                QuickUI(IdMagicT4RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 4-5, Rank C");
+                QuickUI(IdMagicT5RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 5, Rank C");
+                QuickUI(IdMagicT4RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"], "Gear, Magic, Tier 4, Rank C");
                 QuickUI(IdMagicT3RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 QuickUI(IdMagicT2RC, "SH", ["ItemLevel", "AreaLevel", "UnidentifiedItemTier"]);
                 Description("Any rank high-tier item (only if not matched by rules above)");
@@ -929,9 +962,9 @@ Chapter()
 
             Title("Control Tiering:");
             BaseTypeMatrix("MasterBtmGear", "1.0", "Default", true, [],
-                [[R1Top, R1Other, C1Ideal, C1, IdRareT4RA, IdRareT3RA, IdRareT2RA, IdMagicT4RA, IdMagicT3RA, IdMagicT2RA],
-                    [R2Top, R2A1, R2Other, C2Ideal, C2OnLvl, IdRareT4RB, IdRareT3RB, IdRareT2RB, IdMagicT4RB, IdMagicT3RB, IdMagicT2RB],
-                    [R3A1, R3A2, R3Other, R3Top, C3Ideal, C3OnLvl, IdRareT4RC, IdRareT3RC, IdRareT2RC, IdMagicT4RC, IdMagicT3RC, IdMagicT2RC],
+                [[R1Top, R1Other, C1Ideal, C1, IdRareT5RA, IdRareT4RA, IdRareT3RA, IdRareT2RA, IdMagicT5RA, IdMagicT4RA, IdMagicT3RA, IdMagicT2RA],
+                    [R2Top, R2A1, R2Other, C2Ideal, C2OnLvl, IdRareT5RB, IdRareT4RB, IdRareT3RB, IdRareT2RB, IdMagicT5RB, IdMagicT4RB, IdMagicT3RB, IdMagicT2RB],
+                    [R3A1, R3A2, R3Other, R3Top, C3Ideal, C3OnLvl, IdRareT5RC, IdRareT4RC, IdRareT3RC, IdRareT2RC, IdMagicT5RC, IdMagicT4RC, IdMagicT3RC, IdMagicT2RC],
                     [R4A1, R4A2, R4Other]]
             );
         }
@@ -993,6 +1026,12 @@ Chapter()
                 QuickUI([0.0, "Breach Rings", "exoticbases;commonexoticbases"], "SH", ["Rarity", "ItemLevel", "Identified?", "UnidentifiedItemTier?"]);
             }
 
+            Section ("Breach Crafting", "Refined Breach Ring") {
+                QuickUI([0.0, "Pseudo crafts 1", "exoticbases;pseudocrafts1"], "SH", ["ItemLevel"], null, ["Gear", "OS"]);
+                QuickUI([0.0, "Pseudo crafts 2", "exoticbases;pseudocrafts2"], "SH", ["ItemLevel"], null, ["Gear", "OS"]);
+            }
+
+
             Section("Optional Rules", "Shrine_Sceptre_Fire_inventory_icon")
             {
                 QuickUI([0.0, "ILVL81 Caster Items", "endgame->normalcraft->any;minionsceptresoptional"], "SD", ["ItemLevel", "CasterWeaponClasses", "Rarity", "UnidentifiedItemTier?"], "", ["Gear", "SAO"]);
@@ -1005,6 +1044,8 @@ Chapter()
         //    SectionTitle("Other Endgame Items");
 
         Section("Jewels", "rubyjewel.webp") {
+
+            QuickUI([0.0, "Magic Jewels during Campaign", "jewels->generic;lvlmagic"], "SH", ["JewelsPoe2", "AreaLevel"]);
             QuickUI([0.0, "Rare Jewels", "jewels->generic;anyrare"], "SH", ["JewelsPoe2", "ItemLevel"]);
             QuickUI([0.0, "Magic Jewels", "jewels->generic;anymagic"], "SH", ["JewelsPoe2", "ItemLevel"]);
             QuickUI([0.0, "Time-lost Jewels", "jewels->generic;anytimelost"], "SH", ["Rarity", "JewelsPoe2", "ItemLevel"]);
@@ -1071,7 +1112,7 @@ Section("Campaign Gear", "Shabby_Hood_inventory_icon") {
         }
 
         Section("Highlight items by Defence Type", "Firefly") {
-            Conditional("?CLevelShowType", ["c21.leveling.rares.armors", "c21.leveling.rares.low", "c21.leveling.normalmagic", "c20.leveling.salvagable.all"]) { Show; SetBackgroundColor 60 0 0; Rarity Normal Magic Rare; SetBorderColor 200 0 0; AreaLevel <= 64; SetFontSize 40; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields" "Foci"; }
+            Conditional("?CLevelShowType", ["c21.leveling.rares.armors", "c21.leveling.rares.low", "c21.leveling.normalmagic", "c20.leveling.salvagable.all"]) { Show; SetBackgroundColor 60 0 0; Rarity Normal Magic Rare; SetBorderColor 200 0 0; AreaLevel <= 64; SetFontSize 40; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Tower Shields" "Crest Shields" "Targes" "Bucklers" "Foci"; }
             Function CondShowTypeLVL ($s, $shd = "SD", $title)
             {
                 QuickUI($s, $shd, ["CondTargetSelection?", "Rarity?", "ItemType", "ArmourClasses", "Stats_RareGear?", "ItemLevel?", "AreaLevel?"], $title);
@@ -1091,7 +1132,7 @@ Section("Campaign Gear", "Shabby_Hood_inventory_icon") {
         }
 
         Section("Hide items by Defence Type", "Annulment") {
-            Conditional("?CLevelHideType", ["c21.leveling.rares.armors", "c21.leveling.rares.low", "c21.leveling.normalmagic", "c20.leveling.salvagable.all"]) { Hide; Rarity Normal Magic Rare; AreaLevel <= 64; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields" "Foci"; }
+            Conditional("?CLevelHideType", ["c21.leveling.rares.armors", "c21.leveling.rares.low", "c21.leveling.normalmagic", "c20.leveling.salvagable.all"]) { Hide; Rarity Normal Magic Rare; AreaLevel <= 64; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Tower Shields" "Crest Shields" "Targes" "Bucklers" "Foci"; }
 
             Function CondHideTypeLVL ($s, $shd = "HD", $title)
             {
@@ -1168,6 +1209,10 @@ Section("Campaign Gear", "Shabby_Hood_inventory_icon") {
             QuickUI([0.0, "Campaign Rares, Quarterstaves", "leveling->rare->weapons;quarterstaves"], "SH", ["AreaLevel"]);
             QuickUI([0.0, "Campaign Rares, Talismans", "leveling->rare->weapons;talismans"], "SH", ["AreaLevel"]);
             QuickUI([0.0, "Campaign Rares, Spears", "leveling->rare->weapons;spears"], "SH", ["AreaLevel"]);
+            QuickUI([0.0, "Campaign Rares, 1H Swords", "leveling->rare->weapons;onehandswords"], "SH", ["AreaLevel"]);
+            QuickUI([0.0, "Campaign Rares, 2H Swords", "leveling->rare->weapons;twohandswords"], "SH", ["AreaLevel"]);
+            QuickUI([0.0, "Campaign Rares, Daggers", "leveling->rare->weapons;daggers"], "SH", ["AreaLevel"]);
+            QuickUI([0.0, "Campaign Rares, Traps", "leveling->rare->weapons;traps"], "SH", ["AreaLevel"]);
             Title("Other Rares");
             Description("If any of the rules above are disabled, the rares will be matched by these 2 rules:");
             QuickUI([0.0, "Campaign Rares, Act 1", "leveling->rare->remaining;anythingact1"], "SH", [], "Vendor Rares: Act 1");
@@ -1211,6 +1256,10 @@ Section("Campaign Gear", "Shabby_Hood_inventory_icon") {
             QuickUI([0.0, "Campaign Magic & Normal, Quarterstaves", "leveling->normalmagic->weapons;quarterstaves"], "SH", ["AreaLevel"], "Quarterstaves");
             QuickUI([0.0, "Campaign Magic & Normal, Talismans", "leveling->normalmagic->weapons;talismans"], "SH", ["AreaLevel"], "Talismans");
             QuickUI([0.0, "Campaign Magic & Normal, spears", "leveling->normalmagic->weapons;spears"], "SH", ["AreaLevel"], "spears");
+            QuickUI([0.0, "Campaign Magic & Normal, 1H Swords", "leveling->normalmagic->weapons;onehandswords"], "SH", ["AreaLevel"], "1H Swords");
+            QuickUI([0.0, "Campaign Magic & Normal, 2H Swords", "leveling->normalmagic->weapons;twohandswords"], "SH", ["AreaLevel"], "2H Swords");
+            QuickUI([0.0, "Campaign Magic & Normal, Daggers", "leveling->normalmagic->weapons;daggers"], "SH", ["AreaLevel"], "Daggers");
+            QuickUI([0.0, "Campaign Magic & Normal, Traps", "leveling->normalmagic->weapons;traps"], "SH", ["AreaLevel"], "Traps");
             Title("Other Magic/Normal Rules");
             Description("If any of the rules above are disabled, magic items will be matched by these 2 rules:");
 
@@ -1308,7 +1357,7 @@ Section("Misc.", "Coffer Relic") {
                 QuickUI($s, $shd, ["CondTargetSelection?", "ItemType", "RarityU?", "ArmourClasses", "AreaLevel?", "UnidentifiedItemTier?", "Stats_RareGear?"], $title);
             }
 
-            Conditional("?CUniversalCustomRuleArmourType", ["c3.gear.chancing", "c0.start", "c4.gear.salvagable", "c7.jewels.generic.all", "c11.uniques.all", "c20.leveling.salvagable.all"], null, 4270) { Show; SetBackgroundColor 60 0 0; SetBorderColor 200 0 0; SetFontSize 40; AreaLevel >= 65; Rarity Normal Magic; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Shields"; }
+            Conditional("?CUniversalCustomRuleArmourType", ["c3.gear.chancing", "c0.start", "c4.gear.salvagable", "c7.jewels.generic.all", "c11.uniques.all", "c20.leveling.salvagable.all"], null, 4270) { Show; SetBackgroundColor 60 0 0; SetBorderColor 200 0 0; SetFontSize 40; AreaLevel >= 65; Rarity Normal Magic; Class == "Body Armours" "Gloves" "Boots" "Helmets" "Tower Shields" "Crest Shields" "Targes" "Bucklers" "Foci"; }
             ElementAdder_Tier("?CUniversalCustomRuleArmourType", "CondShowArmourType");
         }
 
@@ -1363,6 +1412,26 @@ Section("Misc.", "Coffer Relic") {
         ElementAdder_Tier("?RelicsNewTiersHidden", null, true, "C:Relics", "OH");
     }
 
+    Section("Wombgifts", "Ornate Wombgift") {
+        // generated via manualUtil_GenerateOptFileTierListCode(); util function!
+        Function wombGiftsFunc($s, $shd = "SHD", $text) { QuickUI($s, $shd, [], $text, ["C:Wombgifts", "O"]); }
+        TierListToolBar();
+
+        wombGiftsFunc([0.0, "Wombgifts S Tier", "specialcurrency->wombgifts;s"], "SH", "S Tier");
+        wombGiftsFunc([0.0, "Wombgifts A Tier", "specialcurrency->wombgifts;a"], "SH", "A Tier");
+        wombGiftsFunc([0.0, "Wombgifts B Tier", "specialcurrency->wombgifts;b"], "SH", "B Tier");
+        wombGiftsFunc([0.0, "Wombgifts C Tier", "specialcurrency->wombgifts;c"], "SH", "C Tier");
+        wombGiftsFunc([0.0, "Wombgifts D Tier", "specialcurrency->wombgifts;d"], "SH", "D Tier");
+
+        // new tiers
+        Conditional("?wombGiftsNewTier") { }
+        ElementAdder_Tier("?wombGiftsNewTier", "wombGiftsFunc");
+
+        // hide tier
+        Conditional("?wombGiftsNewTiersHidden") { }
+        ElementAdder_Tier("?wombGiftsNewTiersHidden", null, true, "C:Wombgifts", "OH");
+    }
+
     Section("Special & Technical Rules", "GoldenKey") {
 
         Description("Rules in here rarely need adjustment and are either very exotic items, items that are not supposed to drop or safeguards");
@@ -1377,6 +1446,8 @@ Section("Misc.", "Coffer Relic") {
             QuickUI([0.0, "Non-Unique Diamonds", "exoticbases;superexoticbases"], "SH", ["ItemLevel"], "Unique Only Bases and Quest Drops", ["Gear", "OS"]);
             QuickUI([0.0, "Kalandra Bases", "exoticbases;kalandrabases"], "SH", ["ItemLevel", "Rarity"], null, ["Gear", "OS"]);
             QuickUI([0.0, "Fishing Rod", "artifact;fishingrod"], "SH", []);
+            QuickUI([0.0, "Assassin Coins", "exoticbases;assassincoins"], "SH", []);
+            QuickUI([0.0, "Unique-Extracted Augments", "legacytemp;any"], "SH", []);
         }
 
         Section("Quest Items") {
@@ -1420,8 +1491,10 @@ Section("Misc.", "Coffer Relic") {
             QuickUI([0.0, "Remaining new items", "xenotiering;exhide"], "SH", [], "", [], "Remaining new items, which are not matched by any of the above rules, probably due to unmet filtering requirements.");
             QuickUI([0.0, "Remaining Essences", "currency->essence;exhide"], "SH", [], "", [], "Remaining Essences, which are not matched by any of the above rules, probably due to unmet filtering requirements.");
             QuickUI([0.0, "Remaining Socketables", "sockets->general;exhide"], "SH", [], "", [], "Remaining Runes, which are not matched by any of the above rules, probably due to unmet filtering requirements.");
+            QuickUI([0.0, "Remaining Wombgifts", "specialcurrency->wombgifts;exhide"], "SH", [], "", [], "Remaining Wombgifts, which are not matched by any of the above rules, probably due to unmet filtering requirements.");
             QuickUI([0.0, "Remaining Waystones", "waystones;exhide"], "SH", [], "", [], "Remaining Maps, which are not matched by any of the above rules, probably due to unmet filtering requirements.");
             QuickUI([0.0, "Remaining Uncut Gems", "gems->uncut;exhide"], "SH", [], "", [], "Remaining Gems, which are not matched by any of the above rules, probably due to unmet filtering requirements.");
+            QuickUI([0.0, "Remaining Relics", "relics->generic;relicminimal"], "SH", []);
         }
 
 
@@ -1434,6 +1507,7 @@ Section("Misc.", "Coffer Relic") {
             QuickUI([0.0, "Error Emotions", "currency->emotions;restex"], "SH", []);
             QuickUI([0.0, "Error Essences", "currency->essence;restex"], "SH", []);
             QuickUI([0.0, "Error Omen", "currency->omen;restex"], "SH", []);
+            QuickUI([0.0, "Error Wombgifts", "specialcurrency->wombgifts;restex"], "SH", []);
             QuickUI([0.0, "Error Catalysts", "currency->catalysts;restex"], "SH", []);
             QuickUI([0.0, "Error Fragments", "fragments->generic;restex"], "SH", []);
             QuickUI([0.0, "Error Waystones", "waystones;restex"], "SH", []);

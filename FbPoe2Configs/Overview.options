@@ -36,11 +36,11 @@ StyleSection("RARE CURRENCY", "Their powerful effects aside high currencies act 
 	SS_InfoBox(["Detailed explanation", "Items have a sound that is linked to their value-tier. All high tier currencies make the same sound. When you hear it - you know 'something dropped'. You can click on the currency preview to hear the sound <hr> They also come with a minimap-icon. The icons can be seen next to the item preview labels on FilterBlade. <hr> You can change all of these settings in the customizer screen here. To quickly jump to the settings for a certain item, right click the item label or CTRL+click the item."]);
 }
 
-StyleSection("RUNES OF ALDUR DROPS", "Many items are undiscovered (we only know the names). These come with a new highlight. Keep the filter updated frequently, until we know more!") {
-    Search S0("skip", "Annulment Orbs") { BaseType "Cryptic Key"; }
-    Search S0("skip", "Ye Trusty Chaos Orbs") { BaseType "Exceptional Verisium"; }
-    Search S0("skip", "Greater Jeweller's Orb") { BaseType "Ornate Wombgift"; }
-    Search S0("skip", "Exalted Orbs") { BaseType "Conductive Runes"; }
+StyleSection("Conquerors of Wraeclast", "Many items are undiscovered (we only know the names). These come with a new highlight. Keep the filter updated frequently, until we know more!") {
+    Search S0("skip", "Annulment Orbs") { BaseType "Auric Gold"; }
+    Search S0("skip", "Ye Trusty Chaos Orbs") { BaseType "Raw Bloodstone"; }
+    Search S0("skip", "Greater Jeweller's Orb") { BaseType "Mark of Silas"; }
+    Search S0("skip", "Exalted Orbs") { BaseType "Crimson Iron"; }
     SS_Item("S0");
 
 	SS_InfoBox(["Detailed explanation", "Items have a sound that is linked to their value-tier. All high tier currencies make the same sound. When you hear it - you know 'something dropped'. You can click on the currency preview to hear the sound <hr> They also come with a minimap-icon. The icons can be seen next to the item preview labels on FilterBlade. <hr> You can change all of these settings in the customizer screen here. To quickly jump to the settings for a certain item, right click the item label or CTRL+click the item."]);
@@ -177,15 +177,15 @@ SS_Ad();
 SS_SectionTitle("Rare Items (endgame)");
 
 StyleSection("Rare Items Progression", "As you enter higher waystones new basetypes can drop. The filter will automatically highlight lower level basetypes less. The 3 basetypes on the left side have the levels 65-70-80. The higher level bow is less useful by comparison to other available basetypes") {
-    Search S0("skip", "Twin Bow") { BaseType "Twin Bow"; ItemLevel 65; Rarity Rare; Corrupted False; }
-    Search S0("skip", "Twin Bow") { BaseType "Twin Bow"; ItemLevel 70; Rarity Rare; Corrupted False; }
-    Search S0("skip", "Twin Bow") { BaseType "Twin Bow"; ItemLevel 80; Rarity Rare; Corrupted False; }
+    Search S0("skip", "Warbow") { BaseType "Warbow"; ItemLevel 65; Rarity Rare; Corrupted False; }
+    Search S0("skip", "Warbow") { BaseType "Warbow"; ItemLevel 70; Rarity Rare; Corrupted False; }
+    Search S0("skip", "Warbow") { BaseType "Warbow"; ItemLevel 80; Rarity Rare; Corrupted False; }
     SS_Item("S0");
 }
 
 StyleSection("Rare Item Ranking", "The filter has a ranking system for all gear-basetypes. Better basetypes receive more highlight, while worse ones are hidden on higher strictnesses (NOTE: transparency rendering is a bit weird on filterblade, works better ingame).") {
     Search S0("skip", "Gemini Bow") { BaseType "Gemini Bow"; ItemLevel 80; Rarity Rare; Corrupted False; }
-    Search S0("skip", "Twin Bow") { BaseType "Twin Bow"; ItemLevel 80; Rarity Rare; Corrupted False; }
+    Search S0("skip", "Warbow") { BaseType "Warbow"; ItemLevel 80; Rarity Rare; Corrupted False; }
     Search S0("skip", "Dualstring Bow") { BaseType "Dualstring Bow"; ItemLevel 80; Rarity Rare; Corrupted False; }
     SS_Item("S0");
 }
