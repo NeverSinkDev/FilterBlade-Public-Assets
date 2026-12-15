@@ -316,7 +316,7 @@ Chapter(){
             Section("Runegrafts", "RuneGraft", "E") {
                 // generated via manualUtil_GenerateOptFileTierListCode(); util function!
                 Function RunegraftsFunc($s, $shd = "SHD", $text) { QuickUI($s, $shd, [], $text, ["B:Runegraft of", "O"]); }
-                TierListToolBar();
+                TierListToolBar("runegrafts.json");
 
                 RunegraftsFunc([0.0, "S Tier", "runesgrafts;t1"], "SH", "S Tier");
                 RunegraftsFunc([0.0, "A Tier", "runesgrafts;t2"], "SH", "A Tier");
