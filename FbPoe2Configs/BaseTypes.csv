@@ -1617,6 +1617,8 @@ Crossbows,Trarthan Cannon,65,NMR,4,2,,,,defa,,,104,52,,53,123,1.4,,0.05,Cannot l
 Wands,Twisted Wand,65,U,3,1,,,,defa,,,,,114,,,,,,Grants Skill: Coiling Bolts,,,,,,,,
 Wands,Runic Fork,65,U,3,2,,,,nonDrop,,,,,114,,,,,,,,,,,,,,
 Staves,Perching Staff,65,U,4,1,,,,nonDrop,,,,,114,,,,,,Grants Skill: Spiralling Conspiracy,,,,,,,,
+Staves,Rotwood Oar,65,U,4,1,,,,nonDrop,,,,,114,,,,,,Grants Skill: Abyssal Pact,,,,,,,,
+Daggers,Winged Dagger,61,U,3,1,,,,nonDrop,,,,69,49,23,69,1.4,,0.15,Projectile Attacks Chain an additional time,,,,,,,,
 Helmets,Ancient Visor,65,U,2,2,,,,nonDrop,,,59,59,,,,,,,,,179,179,163,163,,,
 Helmets,Tenebrous Crown,65,U,2,2,,,,nonDrop,,,59,,59,,,,,,,,179,179,,,50,50,
 Boots,Ancient Leggings,65,U,2,2,,,,nonDrop,,,56,,56,,,,,,,,134,134,,,37,37,
