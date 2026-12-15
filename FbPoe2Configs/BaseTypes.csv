@@ -1101,6 +1101,7 @@ Spears,Barbed Spear,33,NMR,4,1,,,,defa,,,20,47,,20,38,1.5,,0.06,Grants Skill: Sp
 Spears,Broad Spear,40,NMR,4,1,,,,defa,,,26,55,,32,48,1.4,,0.05,Grants Skill: Spear Throw\n25% increased Melee Strike Range with this weapon,,,,,,,,
 Spears,Crossblade Spear,45,NMR,4,1,,,,defa,,,26,63,,26,53,1.55,,0.05,Grants Skill: Spear Throw\nPrevent +3-7% of Damage from Deflected Hits,,,,,,,,
 Spears,Seaglass Spear,51,NMR,4,1,,,,defa,,,29,71,50,26,49,1.55,,0.075,"Grants Skill: Spear Throw\nStrikes are Ancestrally Boosted, no more than once every 6 seconds",,,,,,,,
+Spears,Bladed Spear,54,NMR,4,1,,,,defa,,,30,75,,33,62,1.5,,0.05,Grants Skill: Spear Throw\n15-20% of Blood Loss on enemies Leeched as Life on Killing Blow,,,,,,,,
 Spears,Striking Spear,58,NMR,4,1,,,,defa,,,32,80,,27,106,1.55,,0.05,Grants Skill: Spear Throw\n+20 to Spirit,,,,,,,,
 Spears,Akoyan Spear,78,NMR,4,1,,,,defa,,,50,127,90,37,69,1.55,,0.075,"Grants Skill: Spear Throw\nStrikes are Ancestrally Boosted, no more than once every 6 seconds",,,,,,,,
 Spears,Massive Spear,62,NMR,4,1,,,,disa,,,40,80,,46,69,1.4,,0.05,Grants Skill: Spear Throw\n25% increased Melee Strike Range with this weapon,,,,,,,,
