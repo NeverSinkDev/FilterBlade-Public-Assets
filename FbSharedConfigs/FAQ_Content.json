@@ -108,7 +108,7 @@
     },
     {
       "question": "Why does the filter show certain items?",
-      "answer": "Pick up the item InGame and use the ItemReCreator on FilterBlade's Simulate tab to find out why it is highlighted. Jumping into the Customizer from there may provide more details and explanations.<br><br>Note that, if you see any errors when selecting the filter inGame, the filter will not work and all items will be shown!",
+      "answer": "Pick up the item InGame and import it on FilterBlade's Simulate tab to find out why it is highlighted. Jumping into the Customizer from there may provide more details and explanations.<br><br>Note that, if you see any errors when selecting the filter inGame, the filter will not work and all items will be shown!",
       "tags": "white broken working not doesnt doesn't hide hidden show shown is isn't lame generic random white normal items special",
       "group": "Basics"
     },
