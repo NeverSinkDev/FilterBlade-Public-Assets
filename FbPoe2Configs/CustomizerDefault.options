@@ -469,11 +469,9 @@ Chapter()
             QuickUI([0.0, "Special Trials", "miscmapitemsextra;trialspecial"], "SH", ["ItemLevel"]);
         }
 
-        Section("Vault Keys, Pinnacle Keys, Logbooks", "expeditionchronicle3.webp") {
-            Description("Expedition Logbooks");
-            QuickUI([1.0, "Logbooks", "maplike->special;logbookshigh"], "SH");
+        Section("Vault Keys", "expeditionchronicle3.webp") {
             Warning("Currently Vault keys can NOT be completely hidden. You can make them small/transparent instead.");
-            QuickUI([0.0, "Pinnacle Boss Keys", "maplike->special;superkeys"], "SH", []);
+            QuickUI([0.0, "Pinnacle Boss Keys", "maplike->special;superkeys"], "SH", [], "Pinnacle Safety Rule (all items in tierlist)");
             QuickUI([0.0, "Vault Keys Rare", "maplike->special;vaultkeysrare"], "S", [], "Boss-Drop Vault Keys", ["C:Vault Keys", "OS"]);
             QuickUI([0.0, "Vault Keys", "maplike->special;vaultkeys"], "S", [], "Common Vault Keys", ["C:Vault Keys", "SO"]);
             QuickUI([0.0, "Vault Keys (Other)", "miscmapitemsextra;relickeyssafe"], "S", [], "Other Vault Keys");
